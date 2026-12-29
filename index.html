@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iMi BMAX — Plateforme de Trading</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='13' fill='%230B0B0C'/%3E%3Ccircle cx='14' cy='22' r='5' fill='%23C6F432'/%3E%3Ccircle cx='30' cy='22' r='5' fill='%23C6F432'/%3E%3Cpath d='M19 22h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#0B0B0C;
+  --surface:#121316;
+  --surface-2:#181A1F;
+  --line:rgba(255,255,255,.08);
+  --text:#F8FAFC;
+  --muted:#9AA3B2;
+  --soft:#6E7582;
+  --lime:#C6F432;
+  --lime-soft:rgba(198,244,50,.12);
+  --emerald:#10B981;
+  --emerald-soft:rgba(16,185,129,.14);
+  --red:#EF4444;
+  --red-soft:rgba(239,68,68,.14);
+  --amber:#F59E0B;
+  --ink:#0B0B0C;
+  --font-sans:'Manrope',system-ui,-apple-system,sans-serif;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:var(--text)}
+button{cursor:pointer;background:transparent;border:0;border-radius:10px;transition:opacity .15s,background-color .15s,color .15s}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,textarea{width:100%;background:var(--surface);border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:8px 8px 0 0;padding:11px 12px}
+input:focus,textarea:focus{border-bottom-color:var(--lime);outline:none}
+input[type="checkbox"]{width:20px;height:20px;accent-color:var(--lime);flex:none}
+.shell{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Splash & Gate */
+#splash,#gateScr{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#splash.off{opacity:0;pointer-events:none;transition:opacity .3s ease}
+#splash img{width:100%;max-width:340px;border-radius:18px}
+#splash .brand-sub{margin-top:14px;font:700 12px/1 var(--font-mono);letter-spacing:.18em;color:var(--lime);text-transform:uppercase}
+#splash p{max-width:420px;color:var(--muted);margin:12px 0 24px}
+#gateScr .gate-title{font:600 24px/1.2 var(--font-display);margin:12px 0 8px}
+
+/* Header & Navigation */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,11,12,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none;text-decoration:none;color:var(--text);font:800 17px/1 var(--font-sans);letter-spacing:-.02em}
+.brand em{color:var(--lime);font-family:var(--font-display);font-style:italic;font-weight:600}
+.nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav button{border-bottom:2px solid transparent;border-radius:0;padding:8px 11px;font:600 13px/1 var(--font-sans);color:var(--muted);white-space:nowrap;flex:none}
+.nav button:hover{color:var(--text)}
+.nav button.active{color:var(--lime);border-bottom-color:var(--lime)}
+.conn-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;font:700 12px/1 var(--font-sans);white-space:nowrap;flex:none;background:var(--surface);color:var(--text)}
+.conn-btn.on{color:var(--lime)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font:700 14px/1 var(--font-sans);background:var(--surface-2);color:var(--text);white-space:nowrap}
+.btn-primary{background:var(--lime);color:var(--ink)}
+.btn-primary:hover:not(:disabled){filter:brightness(.94)}
+.btn-danger{background:var(--red-soft);color:#FCA5A5}
+.btn-ghost{background:var(--surface);color:var(--text)}
+.btn-sm{padding:8px 12px;font-size:12px;border-radius:8px}
+.btn-block{width:100%}
+.info-btn{width:30px;height:30px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 Georgia,serif;color:var(--muted);background:var(--surface);flex:none}
+.info-btn:hover{color:var(--lime)}
+
+/* Open Borderless Layout */
+.section{padding:26px 0}
+.block{padding:22px 0;border-top:1px solid var(--line)}
+.block:first-child{border-top:0;padding-top:0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.h1{font:400 clamp(2rem,4.5vw,3.3rem)/1.06 var(--font-display);letter-spacing:-.025em;margin:0;text-wrap:balance}
+.h1 em{color:var(--lime);font-style:italic}
+.h2{font:800 20px/1.2 var(--font-sans);letter-spacing:-.02em;margin:0}
+.h3{font:800 15px/1.2 var(--font-sans);margin:0}
+.kicker{font:700 11px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;display:block}
+.muted{color:var(--muted);font-size:13px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.seg{display:inline-flex;gap:4px;padding:3px;background:var(--surface);border-radius:10px}
+.seg button{border-radius:8px;padding:8px 14px;font:700 13px/1 var(--font-sans);color:var(--muted);white-space:nowrap}
+.seg button.active{background:var(--lime);color:var(--ink)}
+.errbar{color:#FCA5A5;font:600 13px/1.4 var(--font-sans);min-height:18px;margin:8px 0 0}
+.pos{color:var(--emerald)}
+.neg{color:var(--red)}
+.lime{color:var(--lime)}
+
+/* Accueil */
+.carousel{margin-top:20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.carousel-text{font:italic 17px/1.45 var(--font-display);color:#E5E7EB}
+.carousel-dots{display:flex;gap:6px;flex:none}
+.carousel-dots button{width:8px;height:8px;padding:0;border-radius:50%;background:rgba(255,255,255,.22)}
+.carousel-dots button.active{width:22px;border-radius:99px;background:var(--lime)}
+.kpi-val{font:600 clamp(1.7rem,3vw,2.35rem)/1.1 var(--font-mono);letter-spacing:-.03em;margin:6px 0 4px}
+.chart-surface{background:var(--surface);border-radius:14px;padding:18px}
+.chart-surface svg{display:block;width:100%;height:auto}
+.action-row{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 10px}
+.goal-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.goal-row:last-child{border-bottom:0}
+.progress{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:8px}
+.progress>i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .3s ease}
+.goal-form{display:flex;gap:10px;margin-top:14px}
+
+/* Exécution (Pairs & Signals) */
+.active-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--lime-soft);border-radius:12px;margin-bottom:20px;flex-wrap:wrap}
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 18px}
+.pair-row{width:100%;text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:5px;background:transparent}
+.pair-row:hover{background:var(--surface)}
+.pair-row.selected{background:var(--lime-soft)}
+.pair-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pair-name{font:800 18px/1.15 var(--font-sans);letter-spacing:-.02em;color:var(--text)}
+.pair-pay{font:700 15px/1 var(--font-mono);white-space:nowrap}
+.pair-pay.high{color:var(--emerald)}
+.pair-pay.low{color:var(--muted)}
+.dir-up{color:var(--emerald);font-weight:700}
+.dir-down{color:var(--red);font-weight:700}
+.search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search-row input{max-width:300px}
+
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 22px;padding:12px 0;background:transparent}
+.marquee-track{display:flex;width:max-content;gap:36px;white-space:nowrap;animation:mq 40s linear infinite}
+.marquee-track span{font:500 13px/1 var(--font-display);font-style:italic;color:var(--muted)}
+.marquee-track b{color:var(--lime);font-family:var(--font-sans);font-style:normal;margin-right:8px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.signal-item{width:100%;text-align:left;padding:16px;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.signal-item:hover{background:var(--surface-2)}
+.sig-badge{font:700 11px/1 var(--font-mono);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.sig-badge.up{background:var(--emerald-soft);color:var(--emerald)}
+.sig-badge.down{background:var(--red-soft);color:#FCA5A5}
+
+/* Forex Terminal */
+.terminal{background:#0E1014;border-radius:16px;padding:22px;margin-bottom:22px}
+.term-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.term-pair{font:800 clamp(1.5rem,3vw,2.1rem)/1.1 var(--font-sans);letter-spacing:-.025em}
+.dir-badge{display:inline-flex;align-items:center;padding:7px 12px;border-radius:8px;font:800 12px/1 var(--font-mono);letter-spacing:.04em}
+.dir-badge.buy{background:var(--emerald-soft);color:var(--emerald)}
+.dir-badge.sell{background:var(--red-soft);color:#FCA5A5}
+.status-badge{display:inline-flex;align-items:center;padding:7px 12px;border-radius:8px;font:700 11px/1 var(--font-mono);background:var(--surface-2);color:var(--text)}
+.status-badge.tp{background:var(--emerald-soft);color:var(--emerald)}
+.term-chart{background:#090A0D;border-radius:12px;padding:10px;margin-bottom:16px}
+.term-chart svg{display:block;width:100%;height:auto}
+.mom-bars{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:8px 0 18px}
+.mom-bars i{height:10px;border-radius:2px;background:rgba(255,255,255,.08)}
+.mom-bars i.buy{background:var(--emerald)}
+.mom-bars i.sell{background:var(--red)}
+.term-metric{padding-top:12px;border-top:1px solid var(--line)}
+.term-metric .val{font:700 22px/1.2 var(--font-mono);margin-top:4px}
+
+/* Tables & Lists */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font:700 11px/1 var(--font-sans);text-transform:uppercase;letter-spacing:.06em}
+td.r,th.r{text-align:right}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+
+/* Switches & Chips */
+.switch-btn{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;font:700 12px/1 var(--font-mono);color:var(--muted);background:var(--surface)}
+.switch-btn i{width:18px;height:18px;border-radius:50%;background:#64748B}
+.switch-btn.on{color:var(--lime);background:var(--lime-soft)}
+.switch-btn.on i{background:var(--lime)}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:8px;font:700 13px/1 var(--font-mono);background:var(--surface);color:var(--muted)}
+.chip.active{background:var(--lime);color:var(--ink)}
+
+/* Referral link box */
+.ref-link-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:12px 0 18px}
+.ref-link-row input{flex:1;min-width:220px;font-family:var(--font-mono);font-size:12px}
+
+/* Modals */
+.modal-bg{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{width:100%;max-width:460px;background:var(--surface);border-radius:16px;padding:24px;max-height:86vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.modal-head h3{font:800 18px/1.2 var(--font-sans);margin:0}
+.modal-body{color:#D1D5DB;font-size:14px;line-height:1.6}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+@media(max-width:860px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .topbar-in{padding:10px 12px;gap:8px}
+  .nav button{padding:7px 8px;font-size:12px}
+  .carousel{flex-direction:column;align-items:flex-start}
+  .pair-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img alt="iMi BMAX" src="/splash.jpg" onerror="this.style.display='none'">
+  <div class="brand-sub">iMi BMAX · Pocket Option</div>
+  <p>Plateforme de pilotage discipliné : exécution fixe en 5 s, visibilité totale des actifs, signaux multi-analyses et suivi exécutif.</p>
+  <button class="btn btn-primary" id="spGo">Accéder à la plateforme</button>
+</div>
+
+<div id="gateScr" hidden>
+  <div id="gtI" style="font-size:46px">⏳</div>
+  <div class="gate-title" id="gtT"></div>
+  <p class="muted" id="gtX" style="max-width:380px"></p>
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button class="btn btn-primary" id="gtB">Actualiser</button>
+    <button class="btn btn-ghost" id="gtC" hidden>Contacter la direction</button>
+  </div>
+</div>
+
+<div id="authScr" hidden style="position:fixed;inset:0;z-index:110;background:var(--bg);overflow-y:auto;padding:28px 20px">
+  <div style="max-width:420px;margin:0 auto">
+    <div class="brand" style="justify-content:center;font-size:26px">iMi <em>BMAX</em></div>
+    <h2 class="h3" style="margin:28px 0 6px">1. Crée ton compte Pocket Option</h2>
+    <p class="muted" style="margin:0 0 12px">L'inscription se fait avec le lien de parrainage.</p>
+    <a id="authRefLink" href="https://u3.shortink.io/register?utm_campaign=873648&utm_source=affiliate&utm_medium=sr&a=SvDENKgyK8gU3U&al=1811306&ac=myzimindoza&cid=991602&code=MYZIMIND" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block" style="text-decoration:none">Ouvrir le lien de parrainage</a>
+    <form id="authForm" style="margin-top:26px">
+      <h2 class="h3" style="margin:0 0 6px">2. Connecte-toi avec ton SSID</h2>
+      <p class="muted" style="margin:0 0 12px">Colle le message complet qui commence par 42["auth". Il donne accès à ton compte : ne le partage nulle part ailleurs.</p>
+      <textarea id="authSsid" rows="4" required spellcheck="false" aria-label="SSID Pocket Option" placeholder='42["auth",{"session":"...","isDemo":1,"uid":123,"platform":2}]' style="font-family:var(--font-mono);font-size:12px"></textarea>
+      <label style="display:flex;gap:10px;margin:14px 0;cursor:pointer"><input id="authConsent" type="checkbox" required><span class="muted">J'autorise l'enregistrement chiffré de ma session et les ordres que je lance depuis l'application.</span></label>
+      <p id="authErr" class="errbar" role="alert" style="margin:0 0 8px"></p>
+      <button class="btn btn-primary btn-block" id="authSubmit" type="submit">Se connecter</button>
+    </form>
+    <button type="button" class="btn btn-ghost btn-block adminLink adminGo" hidden style="margin-top:12px">Administration</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="#" class="brand" id="brandHome">iMi <em>BMAX</em></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <button data-nav="home" id="navHome">Tableau de bord</button>
+      <button data-nav="trading" id="navTrading">Exécution</button>
+      <button data-nav="tx" id="navTx">Opérations</button>
+      <button data-nav="cfg" id="navCfg">Paramètres</button>
+      <button data-nav="admin" class="adminLink" hidden>Admin</button>
+    </nav>
+    <button class="conn-btn" id="connBtn" aria-label="Portefeuille">
+      <span id="connLabel">Portefeuille</span>
+    </button>
+  </div>
+</header>
+
+<main class="shell">
+  <p id="err" class="errbar" role="alert"></p>
+
+  <!-- ===== TABLEAU DE BORD (ACCUEIL) ===== -->
+  <section id="view-home" class="section">
+    <div class="head-row">
+      <div class="seg" role="group" aria-label="Sélection du portefeuille">
+        <button id="homeModeDemo">Démo</button>
+        <button id="homeModeReal">Réel</button>
+      </div>
+      <button class="info-btn" data-info="home" aria-label="Informations sur le tableau de bord">ℹ</button>
+    </div>
+
+    <h1 class="h1">Ta discipline, <em>ton plan</em></h1>
+
+    <div class="carousel" aria-live="polite">
+      <div class="carousel-text" id="homeAdage"></div>
+      <div class="carousel-dots" id="homeDots"></div>
+    </div>
+
+    <!-- Exactement 3 indicateurs (solde global retiré, zéro notification) -->
+    <div class="block grid-3">
+      <div>
+        <span class="kicker">Performance du jour</span>
+        <div class="kpi-val num" id="kpiDay">$0.00</div>
+        <div class="muted" id="kpiDaySub">0 opération aujourd'hui</div>
+      </div>
+      <div>
+        <span class="kicker">Bilan mensuel</span>
+        <div class="kpi-val num" id="kpiMonth">$0.00</div>
+        <div class="muted" id="kpiMonthSub">0 V / 0 D ce mois</div>
+      </div>
+      <div>
+        <span class="kicker">Objectif atteint</span>
+        <div class="kpi-val num lime" id="kpiGoal">0 %</div>
+        <div class="muted" id="kpiGoalSub">Cible non définie</div>
+      </div>
+    </div>
+
+    <!-- Graphiques analytiques restaurés -->
+    <div class="block grid-2" aria-label="Graphiques de performance">
+      <div class="chart-surface">
+        <span class="kicker">Évolution du solde</span>
+        <svg id="homeWeekSvg" viewBox="0 0 320 180" role="img" aria-label="Courbe du solde"></svg>
+      </div>
+      <div class="chart-surface">
+        <span class="kicker">Évolution de la séance du jour</span>
+        <svg id="homeDaySvg" viewBox="0 0 320 180" role="img" aria-label="Courbe des résultats depuis ce matin"></svg>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-primary" id="btnHomeTrade">Ouvrir l'exécution</button>
+      <button class="btn btn-ghost" id="btnHomeTx">Consulter les opérations</button>
+    </div>
+
+    <!-- Objectifs journaliers tout en bas -->
+    <div class="block" id="homeGoalsCard">
+      <div class="head-row">
+        <h2 class="h2">Objectifs journaliers</h2>
+        <button class="info-btn" data-info="goals" aria-label="Aide sur les objectifs">ℹ</button>
+      </div>
+      <div id="goalsList"></div>
+      <div class="goal-form">
+        <input id="goalInput" type="number" min="1" step="0.5" placeholder="Nouvelle cible en USD (ex. 10)">
+        <button class="btn btn-primary" id="goalAddBtn">Ajouter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXÉCUTION (TRADING) ===== -->
+  <section id="view-trading" class="section" hidden>
+    <div id="activeStrip" class="active-strip" hidden>
+      <div>
+        <span class="kicker lime" style="margin:0">Position en cours</span>
+        <div style="font:800 18px/1.2 var(--font-sans)"><span id="stripPair"></span> · <span id="stripDir"></span></div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="stripOpenTerm">Afficher le terminal</button>
+    </div>
+
+    <!-- Terminal Forex -->
+    <div id="terminalWrap" class="terminal" hidden>
+      <div class="term-head">
+        <div>
+          <span class="kicker" id="termSub">Terminal d'exécution · 5 s</span>
+          <div class="term-pair" id="termPair">EUR/USD OTC</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="dir-badge buy" id="termDirBadge">BUY / CALL</span>
+          <span class="status-badge" id="termStatusBadge">EN COURS</span>
+          <button class="info-btn" data-info="terminal" aria-label="Aide sur le terminal">ℹ</button>
+        </div>
+      </div>
+
+      <div class="term-chart">
+        <svg id="termSvg" viewBox="0 0 640 220" role="img" aria-label="Courbe d'équité avec cible TP"></svg>
+      </div>
+
+      <div class="head-row" style="margin-bottom:4px">
+        <span class="kicker" style="margin:0">Force & Momentum</span>
+        <span class="num" style="font-weight:700" id="momText">50 % Acheteurs</span>
+      </div>
+      <div class="mom-bars" id="momBars"></div>
+
+      <div class="grid-4" style="margin-bottom:18px">
+        <div class="term-metric"><span class="kicker">Résultat net ($)</span><div class="val num" id="tmNet">$0.00</div></div>
+        <div class="term-metric"><span class="kicker">Cible TP ($)</span><div class="val num pos" id="tmTp">$5.00</div></div>
+        <div class="term-metric"><span class="kicker">Taux de réussite</span><div class="val num" id="tmWr">–</div></div>
+        <div class="term-metric"><span class="kicker">Prochain lot ($)</span><div class="val num lime" id="tmLot">$1.00</div></div>
+      </div>
+
+      <div id="termRunActions" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-danger" id="btnStopSession" style="flex:1">Encaisser la séance</button>
+        <button class="btn btn-ghost" id="btnPauseSession" style="flex:1">Suspendre</button>
+      </div>
+      <div id="termEndActions" style="display:flex;gap:10px;flex-wrap:wrap" hidden>
+        <button class="btn btn-primary" id="btnNewTrade" style="flex:1">Nouvelle séance</button>
+        <button class="btn btn-ghost" id="btnSeeTx" style="flex:1">Voir le registre des opérations</button>
+      </div>
+    </div>
+
+    <!-- Commande d'exécution (durée strictement fixe 5 s) -->
+    <div id="tradingSetup">
+      <div class="block">
+        <div class="head-row">
+          <div>
+            <h2 class="h2">Paramétrage d'exécution</h2>
+            <div class="muted" id="tradeSelSummary">Sélectionne un actif et une direction ci-dessous.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="seg">
+              <button id="trModeDemo">Démo</button>
+              <button id="trModeReal">Réel</button>
+            </div>
+            <button class="info-btn" data-info="trading" aria-label="Aide sur l'exécution">ℹ</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="align-items:end">
+          <div>
+            <span class="kicker">Direction</span>
+            <div class="seg" style="width:100%">
+              <button id="btnDirCall" style="flex:1">BUY / CALL</button>
+              <button id="btnDirPut" style="flex:1">SELL / PUT</button>
+            </div>
+          </div>
+          <div>
+            <span class="kicker">Exposition · Cible · Durée fixe</span>
+            <div class="num" style="padding:10px 0;font-weight:700" id="trParamLine">$1.00 · TP $5.00 · 5 s</div>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-block" id="btnLaunch">Lancer la séance (5 s)</button>
+          </div>
+        </div>
+        <div class="muted" id="tradeLimitLine" style="margin-top:10px"></div>
+      </div>
+
+      <!-- Actifs disponibles : séparés strictement des Signaux, sans disparition ni AUD/CAD OTC -->
+      <div class="block">
+        <div class="head-row">
+          <h2 class="h2">Actifs disponibles</h2>
+          <button class="btn btn-ghost btn-sm" id="btnRefreshPairs">Actualiser les rendements</button>
+        </div>
+        <div class="search-row">
+          <input id="pairSearch" type="search" placeholder="Filtrer un actif (ex. EUR/USD, Gold…)">
+          <div class="seg" id="pairGroupFilter">
+            <button data-grp="all" class="active">Tous</button>
+            <button data-grp="dev">Devises</button>
+            <button data-grp="cry">Crypto & Mat.</button>
+            <button data-grp="act">Actions</button>
+          </div>
+        </div>
+
+        <div class="head-row" style="margin-top:18px;border-bottom:1px solid var(--line);padding-bottom:8px">
+          <h3 class="h3 pos">Rendement 80 % et plus</h3>
+          <span class="num muted" id="countHigh">0</span>
+        </div>
+        <div class="pair-grid" id="pairsHigh"></div>
+
+        <div class="head-row" style="margin-top:26px;border-bottom:1px solid var(--line);padding-bottom:8px">
+          <h3 class="h3">Rendement inférieur à 80 %</h3>
+          <span class="num muted" id="countLow">0</span>
+        </div>
+        <div class="pair-grid" id="pairsLow"></div>
+      </div>
+
+      <!-- Bandeau défilant des adages JUSTE AU-DESSUS des Signaux analytiques -->
+      <div class="marquee" aria-label="Principes de discipline">
+        <div class="marquee-track" id="sigMarquee"></div>
+      </div>
+
+      <!-- Signaux analytiques -->
+      <div class="block" style="border-top:0;padding-top:4px">
+        <div class="head-row">
+          <div>
+            <h2 class="h2">Signaux analytiques</h2>
+            <div class="muted">Sélectionne un signal pour pré-remplir l'actif et le sens.</div>
+          </div>
+          <button class="info-btn" data-info="signals" aria-label="Aide sur les signaux">ℹ</button>
+        </div>
+        <div class="seg" id="sigFilter" style="margin-bottom:16px;overflow-x:auto;max-width:100%">
+          <button data-sk="all" class="active">Tous</button>
+          <button data-sk="trend">Tendance</button>
+          <button data-sk="sr">Plancher/Plafond</button>
+          <button data-sk="wm">Double W/M</button>
+          <button data-sk="pb">Pullback EMA</button>
+          <button data-sk="sq">Squeeze</button>
+          <button data-sk="pa">Pin Bar</button>
+          <button data-sk="zz">Zigzag</button>
+          <button data-sk="rb">Rebond BB</button>
+          <button data-sk="imp">Impulsion</button>
+        </div>
+        <div class="signal-grid" id="signalsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPÉRATIONS (TRANSACTIONS) ===== -->
+  <section id="view-tx" class="section" hidden>
+    <div class="head-row">
+      <h1 class="h2" style="font-size:26px">Registre des opérations</h1>
+      <div class="seg">
+        <button id="txModeDemo">Démo</button>
+        <button id="txModeReal">Réel</button>
+      </div>
+    </div>
+
+    <div class="block grid-3">
+      <div><span class="kicker">Aujourd'hui</span><div class="kpi-val num" id="txToday">$0.00</div><div class="muted" id="txTodaySub">0 opération</div></div>
+      <div><span class="kicker">7 derniers jours</span><div class="kpi-val num" id="txWeek">$0.00</div><div class="muted" id="txWeekSub">0 opération</div></div>
+      <div><span class="kicker">Mois en cours</span><div class="kpi-val num" id="txMonth">$0.00</div><div class="muted" id="txMonthSub">0 V / 0 D</div></div>
+    </div>
+
+    <!-- Rentabilité par actif (state.pstats) -->
+    <div class="block">
+      <div class="head-row">
+        <h2 class="h2">Rentabilité par actif</h2>
+        <button class="info-btn" data-info="pstats" aria-label="Aide sur la rentabilité par actif">ℹ</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <span class="kicker pos">Top Gains</span>
+          <div id="topGains"></div>
+        </div>
+        <div>
+          <span class="kicker neg">Top Pertes</span>
+          <div id="topLosses"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Détail complet des opérations UNIQUEMENT ici -->
+    <div class="block">
+      <div class="head-row">
+        <h2 class="h2">Détail complet des opérations</h2>
+        <span class="num muted" id="txCount">0 opération</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Actif</th>
+              <th>Sens</th>
+              <th class="r">Lot</th>
+              <th class="r">Résultat</th>
+              <th>Statut</th>
+              <th>Heure</th>
+            </tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARAMÈTRES ===== -->
+  <section id="view-cfg" class="section" hidden>
+    <h1 class="h2" style="font-size:26px;margin-bottom:12px">Paramètres & gestion du risque</h1>
+
+    <div class="block grid-2">
+      <div>
+        <div class="head-row">
+          <h2 class="h2">Stratégie de mise</h2>
+          <button class="info-btn" data-info="mg" aria-label="Aide sur la martingale">ℹ</button>
+        </div>
+        <div class="chip-row" id="mgChips">
+          <button class="chip" data-mg="x2">×2 simple</button>
+          <button class="chip" data-mg="classic">Classique</button>
+          <button class="chip" data-mg="exact">Objectif exact</button>
+        </div>
+        <p class="muted" id="mgDesc" style="margin:12px 0 0"></p>
+        <p class="num lime" style="margin:8px 0 0;font-weight:700" id="mgPreview"></p>
+      </div>
+
+      <div>
+        <h2 class="h2" style="margin-bottom:14px">Paramètres de séance</h2>
+        <span class="kicker">Mise de départ (USD)</span>
+        <div class="chip-row" id="baseChips" style="margin-bottom:14px"></div>
+        <span class="kicker">Cible Take Profit (USD)</span>
+        <div class="chip-row" id="goalChips" style="margin-bottom:14px"></div>
+        <span class="kicker">Durée d'exécution</span>
+        <div class="num lime" style="font-weight:700">5 secondes (fixe)</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer">
+        <span><b>Notifications de signaux Telegram</b><br><span class="muted">Recevoir un message lorsqu'un signal est confirmé.</span></span>
+        <input id="alToggle" type="checkbox">
+      </label>
+    </div>
+
+    <div class="block">
+      <h2 class="h2" style="margin-bottom:12px">Moteurs analytiques actifs (9)</h2>
+      <div class="grid-2" id="cfgAnalyses"></div>
+    </div>
+
+    <div class="block">
+      <h2 class="h2" style="margin-bottom:8px">mOz</h2>
+      <p class="muted" style="margin:0 0 12px">iMi BMAX, par MyziMind Oz.</p>
+      <a id="acctPoRefLink" href="https://u3.shortink.io/register?utm_campaign=873648&utm_source=affiliate&utm_medium=sr&a=SvDENKgyK8gU3U&al=1811306&ac=myzimindoza&cid=991602&code=MYZIMIND" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" style="text-decoration:none">S'inscrire sur Pocket Option</a>
+    </div>
+    <div class="block">
+      <h2 class="h2" style="margin-bottom:8px">FAQ</h2>
+      <details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Où trouver mon SSID ?</summary><p class="muted" style="margin:8px 0 0">C'est le message qui commence par 42["auth" dans la connexion WebSocket de Pocket Option, une fois connecté à ton compte.</p></details><details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Pourquoi mon accès est en attente ?</summary><p class="muted" style="margin:8px 0 0">Chaque nouvelle inscription est validée à la main par l'administrateur.</p></details><details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Ma session a expiré, que faire ?</summary><p class="muted" style="margin:8px 0 0">Ouvre Portefeuille, déconnecte, puis colle un nouveau SSID.</p></details><details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Le robot garantit-il un gain ?</summary><p class="muted" style="margin:8px 0 0">Non. Les signaux sont indicatifs. La martingale augmente la mise après une perte : une série de pertes peut vider le solde. Teste en démo et ne mise que ce que tu peux perdre.</p></details>
+    </div>
+      </section>
+
+  <!-- ===== PORTEFEUILLE (COMPTE) ===== -->
+  <section id="view-acct" class="section" hidden>
+    <div style="max-width:660px">
+      <div class="head-row">
+        <h1 class="h2" style="font-size:26px">Portefeuille Pocket Option</h1>
+        <button class="btn btn-ghost btn-sm" data-nav="home">Retour</button>
+      </div>
+      <p class="muted" id="acctStatus"></p>
+
+      <div class="block grid-2">
+        <div><span class="kicker">Solde Démo</span><div class="kpi-val num" id="acctDemo">–</div></div>
+        <div><span class="kicker">Solde Réel</span><div class="kpi-val num" id="acctReal">–</div></div>
+      </div>
+
+      <div class="block" id="connForm">
+        <span class="kicker">Session WebSocket chiffrée 42["auth",...]</span>
+        <textarea id="poSsid" rows="4" spellcheck="false" placeholder='42["auth",{"session":"...","isDemo":1,"uid":123,"platform":2}]' style="font-family:var(--font-mono);font-size:12px"></textarea>
+        <label style="display:flex;align-items:flex-start;gap:10px;margin:14px 0;cursor:pointer">
+          <input id="poConsent" type="checkbox">
+          <span class="muted">J'autorise le stockage chiffré de ma session Pocket Option pour l'exécution automatique.</span>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-block" id="btnConnect">Connecter le portefeuille</button>
+      <div class="block" id="authLogoutWrap" hidden style="margin-top:20px">
+        <button class="btn btn-danger btn-sm" id="btnLogout">Se déconnecter</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-admin" class="section" hidden>
+    <h1 class="h2" style="font-size:26px">Administration</h1>
+    <div class="block"><h2 class="h2" style="margin-bottom:8px">Inscriptions en attente</h2><div id="admPending"></div></div>
+    <div class="block"><h2 class="h2" style="margin-bottom:8px">Utilisateurs</h2><div id="admUsers"></div></div>
+  </section>
+</main>
+
+<!-- Modale info / confirmation -->
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Information</h3>
+      <button class="btn btn-ghost btn-sm" id="modalClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+const $ = id => document.getElementById(id);
+const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const f2 = x => (Math.round((+x || 0) * 100) / 100).toFixed(2);
+const money = x => (x > 0 ? '+' : x < 0 ? '-' : '') + '$' + f2(Math.abs(+x || 0));
+const dirLabel = d => d === 'call' || d === 'up' ? 'BUY / CALL' : 'SELL / PUT';
+
+const ADAGES = [
+  'Protège d\'abord ton capital : les profits suivent la discipline.',
+  'Un objectif atteint se sécurise. La cupidité annule les meilleures séances.',
+  'Ne cours jamais après une perte : respecte ta mise de départ et ton plan.',
+  'La patience est une position stratégique à part entière.',
+  'Deux pertes consécutives ? Fais une pause, le marché sera encore là.',
+  'Un gain régulier bat toujours une prise de risque excessive.',
+  'Exécute ce que tu vois sur le graphique, jamais ce que tu espères.'
+];
+
+const INFO_TEXTS = {
+  home: ['À propos du tableau de bord', 'Cette vue présente uniquement tes indicateurs clés (performance du jour, bilan mensuel, objectif atteint), tes graphiques de suivi et tes objectifs journaliers en bas.'],
+  goals: ['Objectifs journaliers', 'Ajoute tes cibles financières du jour en USD. Une fois la cible atteinte, sécurise tes gains et clôture la séance.'],
+  trading: ['Actifs & exécution 5 s', 'Tous les actifs disponibles restent visibles en permanence, séparés en 80 % et plus / moins de 80 %. AUD/CAD OTC est définitivement retiré. Chaque ordre s\'exécute strictement en 5 secondes.'],
+  signals: ['Signaux analytiques', 'Les signaux sont strictement indicatifs (aucune garantie de gain). Clique sur un signal pour pré-remplir son actif et sa direction.'],
+  terminal: ['Terminal Forex', 'La courbe suit ton PnL en direct face à la ligne verte pointillée TP, accompagnée de la jauge Force & Momentum et des 4 indicateurs exécutifs.'],
+  pstats: ['Rentabilité par actif', 'Classement issu de state.pstats séparant les actifs les plus rentables (Top Gains) et les plus déficitaires (Top Pertes), avec V, D et taux de réussite.'],
+  mg: ['Stratégies de mise', '×2 simple : double après chaque perte. Classique : couvre mise de départ + pertes ÷ rendement. Objectif exact : calibre le lot pour atteindre uniquement la cible TP.'],
+
+};
+
+const SIG_DEFS = [
+  ['trend', 'Tendance', 'Alignement EMA / MACD / RSI sur plusieurs unités de temps.'],
+  ['sr', 'Plancher / Plafond', 'Version souple : 1 contact antérieur + test actuel avec rebond ou mèche ≥ 25 %.'],
+  ['wm', 'Double Creux / Sommet', 'Repère les figures W (achat) et M (vente) vers la ligne de cou.'],
+  ['pb', 'Pullback EMA', 'Repli sur EMA 9 dans une tendance établie EMA 9 / EMA 21.'],
+  ['sq', 'Squeeze Cassure', 'Compression Bollinger suivie d\'une cassure franche.'],
+  ['pa', 'Pin Bar / Avalement', 'Rejet par longue mèche ou bougie d\'avalement (5 s).'],
+  ['zz', 'Zigzag', 'Allers-retours réguliers entre bas et haut de zone.'],
+  ['rb', 'Rebond BB + RSI', 'Sortie extrême des bandes de Bollinger dans un marché calme.'],
+  ['imp', 'Impulsion', '3 bougies consécutives dans le même sens cassant les extrêmes récents.']
+];
+
+const BASES = [1, 1.5, 2, 5, 10];
+const GOALS = [3, 5, 8, 10, 20];
+
+let S = null;
+let view = 'home';
+let txMode = 'demo';
+let pairGrp = 'all';
+let sigFilter = 'all';
+let sigData = {};
+let histData = null;
+let adageIdx = 0;
+
+function openModal(title, html, actions) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = html;
+  const actEl = $('modalActions');
+  actEl.innerHTML = '';
+  (actions || [{ label: 'Fermer', cls: 'btn btn-primary', fn: closeModal }]).forEach(a => {
+    const b = document.createElement('button');
+    b.className = a.cls || 'btn btn-ghost';
+    b.textContent = a.label;
+    b.onclick = a.fn;
+    actEl.appendChild(b);
+  });
+  $('modalBg').hidden = false;
+}
+function closeModal() { $('modalBg').hidden = true; }
+function askConfirm(title, message, onYes) {
+  openModal(title, '<p style="margin:0">' + esc(message) + '</p>', [
+    { label: 'Annuler', cls: 'btn btn-ghost', fn: closeModal },
+    { label: 'Confirmer', cls: 'btn btn-danger', fn: () => { closeModal(); onYes(); } }
+  ]);
+}
+$('modalClose').onclick = closeModal;
+$('modalBg').onclick = e => { if (e.target === $('modalBg')) closeModal(); };
+
+function showErr(msg) { $('err').textContent = msg || ''; }
+
+let authToken = '';
+try { authToken = sessionStorage.getItem('imi_tok') || ''; } catch (_) {}
+const inTg = !!(tg && tg.initData);
+function saveToken(t) { authToken = t; try { sessionStorage.setItem('imi_tok', t); } catch (_) {} $('authLogoutWrap').hidden = !t; }
+
+function showAuth(show) {
+  const el = $('authScr');
+  if (el) el.hidden = !show;
+}
+
+async function api(path, method = 'GET', body) {
+  const headers = { 'X-Init-Data': (tg && tg.initData) || '' };
+  if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+  const opts = { method, headers };
+  if (body !== undefined) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  try {
+    const r = await fetch(path, opts);
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && !(tg && tg.initData)) {
+      saveToken('');
+      showAuth(true);
+      return null;
+    }
+    if (!r.ok) { showErr(j.error || ('Erreur ' + r.status)); return null; }
+    showErr('');
+    return j;
+  } catch (_) { showErr('Serveur momentanément indisponible.'); return null; }
+}
+
+async function refresh() {
+  if (!(tg && tg.initData) && !authToken) { showAuth(true); return; }
+  const j = await api('/api/state');
+  if (j) { S = j; render(); }
+}
+
+async function act(path, body) {
+  const j = await api(path, 'POST', body || {});
+  if (j && j.bal !== undefined) { S = j; render(); }
+  else if (j) await refresh();
+  return j;
+}
+
+function showView(v) {
+  view = v;
+  ['home', 'trading', 'tx', 'cfg', 'acct', 'admin'].forEach(k => {
+    const el = $('view-' + k);
+    if (el) el.hidden = (k !== v);
+    const nb = document.querySelector('[data-nav="' + k + '"]');
+    if (nb) nb.classList.toggle('active', k === v);
+  });
+  if (v === 'trading') { renderTrading(); loadSignals(); }
+  if (v === 'tx') loadTx();
+  if (v === 'cfg') renderCfg();
+  if (v === 'admin') loadAdmin();
+  if (v === 'acct') renderAcct();
+}
+
+function getGoals() {
+  try { const a = JSON.parse(localStorage.getItem('imi_goals') || '[]'); return Array.isArray(a) ? a.filter(n => n > 0) : []; } catch (_) { return []; }
+}
+function setGoals(arr) { localStorage.setItem('imi_goals', JSON.stringify(arr.filter(n => n > 0))); renderHome(); }
+
+function renderAdages() {
+  $('homeAdage').textContent = '« ' + ADAGES[adageIdx % ADAGES.length] + ' »';
+  const dots = $('homeDots');
+  dots.innerHTML = ADAGES.map((_, i) => '<button class="' + (i === adageIdx % ADAGES.length ? 'active' : '') + '" aria-label="Adage ' + (i + 1) + '"></button>').join('');
+  dots.querySelectorAll('button').forEach((b, i) => b.onclick = () => { adageIdx = i; renderAdages(); });
+  const items = ADAGES.map(a => '<span><b>iMi BMAX</b>' + esc(a) + '</span>').join('');
+  $('sigMarquee').innerHTML = items + items;
+}
+setInterval(() => {
+  adageIdx = (adageIdx + 1) % ADAGES.length;
+  const el = $('homeAdage');
+  if (el) { el.textContent = '« ' + ADAGES[adageIdx] + ' »'; document.querySelectorAll('#homeDots button').forEach((b, i) => b.classList.toggle('active', i === adageIdx)); }
+}, 5200);
+
+function renderHomeCharts(mode, dayNet, target) {
+  const days = (S.hist && Array.isArray(S.hist[mode])) ? S.hist[mode].slice() : [dayNet];
+  const bals = days.length ? days.map(Number) : [0];
+  const drawMiniCurve = (elId, pts, color) => {
+    const arr = pts.length >= 2 ? pts : [0, pts[0] || 0];
+    const lo = elId === 'homeWeekSvg' ? Math.min(...arr) : Math.min(0, ...arr), hi = Math.max(0.5, ...arr), rng = (hi - lo) || 1;
+    const X = i => 14 + (292 * i) / (arr.length - 1);
+    const Y = v => 20 + 130 * (1 - (v - lo) / rng);
+    const ln = arr.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+    const zY = Y(Math.max(lo, 0)).toFixed(1);
+    $(elId).innerHTML =
+      '<defs><linearGradient id="g' + elId + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity=".30"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<line x1="14" x2="306" y1="' + zY + '" y2="' + zY + '" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 4"/>' +
+      '<path d="' + ln + ' L306 ' + zY + ' L14 ' + zY + ' Z" fill="url(#g' + elId + ')"/>' +
+      '<path d="' + ln + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + X(arr.length - 1).toFixed(1) + '" cy="' + Y(arr[arr.length - 1]).toFixed(1) + '" r="4" fill="' + color + '"/>';
+  };
+  drawMiniCurve('homeWeekSvg', bals, bals[bals.length - 1] >= bals[0] ? '#C6F432' : '#EF4444');
+
+  const rt = (S.recent_trades && S.recent_trades[mode]) ? S.recent_trades[mode].slice().reverse() : [];
+  let acc = 0; const dayPts = [0];
+  rt.slice(-16).forEach(t => { acc += (+t.pnl || 0); dayPts.push(Math.round(acc * 100) / 100); });
+  if (dayPts.length === 1) dayPts.push(dayNet);
+  drawMiniCurve('homeDaySvg', dayPts, dayPts[dayPts.length - 1] >= 0 ? '#10B981' : '#EF4444');
+}
+
+function renderHome() {
+  if (!S) return;
+  const mode = S.mode || 'demo';
+  $('homeModeDemo').classList.toggle('active', mode === 'demo');
+  $('homeModeReal').classList.toggle('active', mode === 'real');
+
+  const day = (S.today && S.today[mode]) || { net: 0, wins: 0, losses: 0, trades: 0 };
+  const month = (S.month && S.month[mode]) || { net: 0, wins: 0, losses: 0 };
+  const goals = getGoals();
+  const target = goals.length ? Math.max(...goals) : (+S.goal || 5);
+  const pct = target > 0 ? Math.max(0, Math.min(100, Math.round((day.net / target) * 100))) : 0;
+
+  $('kpiDay').textContent = money(day.net);
+  $('kpiDay').className = 'kpi-val num ' + (day.net > 0 ? 'pos' : day.net < 0 ? 'neg' : '');
+  $('kpiDaySub').textContent = (day.trades || 0) + ' opération(s) · ' + (day.wins || 0) + ' V / ' + (day.losses || 0) + ' D';
+
+  $('kpiMonth').textContent = money(month.net);
+  $('kpiMonth').className = 'kpi-val num ' + (month.net > 0 ? 'pos' : month.net < 0 ? 'neg' : '');
+  $('kpiMonthSub').textContent = (month.wins || 0) + ' V / ' + (month.losses || 0) + ' D ce mois';
+
+  $('kpiGoal').textContent = pct + ' %';
+  $('kpiGoalSub').textContent = 'Cible $' + f2(target);
+
+  renderHomeCharts(mode, day.net, target);
+
+  $('goalsList').innerHTML = goals.length ? goals.map((g, i) => {
+    const gp = Math.max(0, Math.min(100, Math.round((day.net / g) * 100)));
+    return '<div class="goal-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Objectif $' + f2(g) + '</b><div style="display:flex;align-items:center;gap:10px"><span class="num muted">' + gp + ' %</span><button class="btn btn-sm btn-ghost" data-delg="' + i + '">Retirer</button></div></div><div class="progress"><i style="width:' + gp + '%"></i></div></div>';
+  }).join('') : '<p class="muted" style="margin:0">Aucun objectif défini pour cette journée.</p>';
+  $('goalsList').querySelectorAll('[data-delg]').forEach(b => b.onclick = () => {
+    const arr = getGoals(); arr.splice(+b.dataset.delg, 1); setGoals(arr);
+  });
+}
+
+function renderPairs() {
+  if (!S || !Array.isArray(S.pairs)) return;
+  const q = ($('pairSearch').value || '').trim().toLowerCase();
+  const list = S.pairs.map((p, i) => ({ p, i }))
+    .filter(x => x.p.n !== 'AUD/CAD OTC' && x.p.sdk.toLowerCase() !== 'audcad_otc')
+    .filter(x => pairGrp === 'all' || x.p.g === pairGrp)
+    .filter(x => !q || x.p.n.toLowerCase().includes(q) || x.p.sdk.toLowerCase().includes(q));
+
+  const high = list.filter(x => (x.p.pay || 0) >= 80).sort((a, b) => (b.p.pay - a.p.pay) || a.p.n.localeCompare(b.p.n));
+  const low = list.filter(x => (x.p.pay || 0) < 80).sort((a, b) => (b.p.pay - a.p.pay) || a.p.n.localeCompare(b.p.n));
+
+  $('countHigh').textContent = high.length + ' actif' + (high.length > 1 ? 's' : '');
+  $('countLow').textContent = low.length + ' actif' + (low.length > 1 ? 's' : '');
+
+  const cardHtml = x => {
+    const sel = x.i === S.p ? ' selected' : '';
+    const tr = x.p.tr || {};
+    const tTxt = tr.d === 'up' ? '<span class="dir-up">▲ Haussier ' + tr.s + '%</span>' : tr.d === 'down' ? '<span class="dir-down">▼ Baissier ' + tr.s + '%</span>' : '<span class="muted">Neutre</span>';
+    return '<button class="pair-row' + sel + '" data-pi="' + x.i + '"><div class="pair-top"><span class="pair-name">' + esc(x.p.n) + '</span><span class="pair-pay ' + (x.p.pay >= 80 ? 'high' : 'low') + '">' + x.p.pay + ' %</span></div><div style="display:flex;justify-content:space-between;font-size:12px">' + tTxt + '<span class="muted">' + esc(x.p.sdk) + '</span></div></button>';
+  };
+
+  $('pairsHigh').innerHTML = high.length ? high.map(cardHtml).join('') : '<p class="muted">Aucun actif ≥ 80 % pour ce filtre.</p>';
+  $('pairsLow').innerHTML = low.length ? low.map(cardHtml).join('') : '<p class="muted">Aucun actif < 80 % pour ce filtre.</p>';
+
+  document.querySelectorAll('[data-pi]').forEach(b => b.onclick = async () => {
+    await act('/api/config', { pair: +b.dataset.pi });
+    $('tradingSetup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+async function loadSignals() {
+  const j = await api('/api/signals');
+  if (j) { sigData = j; renderSignals(); }
+}
+
+function renderSignals() {
+  const off = new Set((S && S.sig_off) || []);
+  const cards = [];
+  SIG_DEFS.forEach(([k, label]) => {
+    if (off.has(k)) return;
+    if (sigFilter !== 'all' && sigFilter !== k) return;
+    const block = k === 'trend' ? sigData : (sigData[k] || {});
+    (block.live || []).forEach(g => {
+      if (g.name === 'AUD/CAD OTC' || g.i < 0) return;
+      cards.push({ ...g, kind: k, label });
+    });
+  });
+  cards.sort((a, b) => (b.s || 0) - (a.s || 0));
+  $('signalsList').innerHTML = cards.length ? cards.map(g =>
+    '<button class="signal-item" data-si="' + g.i + '" data-sd="' + (g.d === 'up' ? 'call' : 'put') + '">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">' + esc(g.name) + '</b><span class="sig-badge ' + (g.d === 'up' ? 'up' : 'down') + '">' + dirLabel(g.d) + '</span></div>' +
+    '<div class="muted">' + esc(g.label) + ' · Force <b class="num lime">' + g.s + ' %</b></div>' +
+    (g.info ? '<div class="muted" style="font-size:12px">' + esc(g.info) + '</div>' : '') +
+    '</button>'
+  ).join('') : '<p class="muted" style="margin:0">Aucun signal confirmé pour ce filtre.</p>';
+
+  $('signalsList').querySelectorAll('[data-si]').forEach(b => b.onclick = async () => {
+    await act('/api/config', { pair: +b.dataset.si, dir: b.dataset.sd });
+    $('tradingSetup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function renderTerminal() {
+  if (!S) return;
+  const trades = S.trades || [];
+  const showTerm = S.running || trades.length > 0;
+  $('activeStrip').hidden = !S.running;
+  $('terminalWrap').hidden = !showTerm;
+
+  const pairName = S.active_pair || (S.pairs && S.pairs[S.p] && S.pairs[S.p].n) || '—';
+  const dir = S.active_dir || S.dir || 'call';
+
+  $('stripPair').textContent = pairName;
+  $('stripDir').textContent = dirLabel(dir);
+  $('stripDir').className = dir === 'call' ? 'dir-up' : 'dir-down';
+  if (!showTerm) return;
+
+  $('termPair').textContent = pairName;
+  const dBadge = $('termDirBadge');
+  dBadge.textContent = dirLabel(dir);
+  dBadge.className = 'dir-badge ' + (dir === 'call' ? 'buy' : 'sell');
+
+  const net = +S.net || 0;
+  const goal = +S.goal || 5;
+  const sBadge = $('termStatusBadge');
+  if (S.running) { sBadge.textContent = 'EN COURS'; sBadge.className = 'status-badge'; }
+  else if (net >= goal) { sBadge.textContent = 'TP HIT · OBJECTIF ATTEINT'; sBadge.className = 'status-badge tp'; }
+  else { sBadge.textContent = 'CLÔTURÉE'; sBadge.className = 'status-badge'; }
+
+  const wins = trades.filter(t => t.st === 'win').length;
+  const losses = trades.filter(t => t.st === 'loss').length;
+  const wr = (wins + losses) > 0 ? Math.round((wins / (wins + losses)) * 100) : 0;
+
+  $('tmNet').textContent = money(net);
+  $('tmNet').className = 'val num ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '');
+  $('tmTp').textContent = '$' + f2(goal);
+  $('tmWr').textContent = (wins + losses) ? (wr + ' %') : '–';
+  $('tmLot').textContent = '$' + f2(S.next || S.base || 1);
+
+  const buyPct = (wins + losses) ? wr : (dir === 'call' ? 60 : 40);
+  $('momText').textContent = buyPct + ' % ' + (buyPct >= 50 ? 'Pression acheteuse' : 'Pression vendeuse');
+  const filled = Math.round(buyPct / 5);
+  $('momBars').innerHTML = Array.from({ length: 20 }, (_, i) => '<i class="' + (i < filled ? (buyPct >= 50 ? 'buy' : 'sell') : '') + '"></i>').join('');
+
+  const pts = [0]; let acc = 0;
+  trades.filter(t => t.st === 'win' || t.st === 'loss' || t.st === 'draw').forEach(t => { acc += (+t.pnl || 0); pts.push(Math.round(acc * 100) / 100); });
+  if (pts.length === 1) pts.push(net);
+  const lo = Math.min(0, ...pts), hi = Math.max(goal, ...pts, 0.5), rng = (hi - lo) || 1;
+  const X = i => 24 + (560 * i) / (pts.length - 1);
+  const Y = v => 22 + 168 * (1 - (v - lo) / rng);
+  const line = pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+  const tpY = Y(goal).toFixed(1), zY = Y(0).toFixed(1), col = net >= 0 ? '#10B981' : '#EF4444';
+  $('termSvg').innerHTML =
+    '<defs><linearGradient id="tvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + col + '" stop-opacity=".35"/><stop offset="100%" stop-color="' + col + '" stop-opacity="0"/></linearGradient></defs>' +
+    '<line x1="24" x2="584" y1="' + zY + '" y2="' + zY + '" stroke="rgba(255,255,255,.16)"/>' +
+    '<line x1="24" x2="584" y1="' + tpY + '" y2="' + tpY + '" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6 5"/>' +
+    '<rect x="590" y="' + (Y(goal) - 10).toFixed(1) + '" width="40" height="19" rx="4" fill="#10B981"/>' +
+    '<text x="610" y="' + (Y(goal) + 3).toFixed(1) + '" text-anchor="middle" fill="#07120D" font-size="10" font-weight="700" font-family="JetBrains Mono,monospace">TP</text>' +
+    '<path d="' + line + ' L584 ' + zY + ' L24 ' + zY + ' Z" fill="url(#tvFill)"/>' +
+    '<path d="' + line + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<circle cx="' + X(pts.length - 1).toFixed(1) + '" cy="' + Y(pts[pts.length - 1]).toFixed(1) + '" r="4.5" fill="' + col + '"/>';
+
+  $('termRunActions').hidden = !S.running;
+  $('termEndActions').hidden = !!S.running;
+}
+
+function renderTrading() {
+  if (!S) return;
+  const p = (S.pairs && S.pairs[S.p]) || { n: '—', pay: 0 };
+  $('trModeDemo').classList.toggle('active', S.mode === 'demo');
+  $('trModeReal').classList.toggle('active', S.mode === 'real');
+  $('btnDirCall').classList.toggle('active', S.dir === 'call');
+  $('btnDirPut').classList.toggle('active', S.dir === 'put');
+  $('tradeSelSummary').textContent = p.n + ' (' + p.pay + ' %) · ' + dirLabel(S.dir);
+  $('trParamLine').textContent = '$' + f2(S.base) + ' · TP $' + f2(S.goal) + ' · 5 s';
+  $('tradeLimitLine').textContent = S.err || S.end_reason || '';
+  renderTerminal();
+  renderPairs();
+  renderSignals();
+}
+
+async function loadTx() {
+  const j = await api('/api/history?mode=' + txMode);
+  if (j) histData = j[txMode];
+  renderTx();
+}
+
+function renderTx() {
+  if (!S) return;
+  $('txModeDemo').classList.toggle('active', txMode === 'demo');
+  $('txModeReal').classList.toggle('active', txMode === 'real');
+  const h = histData;
+  const day = (h && h.days && h.days[0]) || (S.today && S.today[txMode]) || { net: 0, trades: 0 };
+  const month = (h && h.month) || (S.month && S.month[txMode]) || { net: 0, wins: 0, losses: 0 };
+  const week = (h && h.days) ? h.days.reduce((a, d) => ({ n: a.n + (+d.net || 0), t: a.t + (+d.trades || 0) }), { n: 0, t: 0 }) : { n: day.net, t: day.trades };
+
+  $('txToday').textContent = money(day.net);
+  $('txToday').className = 'kpi-val num ' + (day.net > 0 ? 'pos' : day.net < 0 ? 'neg' : '');
+  $('txTodaySub').textContent = (day.trades || 0) + ' opération(s)';
+  $('txWeek').textContent = money(week.n);
+  $('txWeek').className = 'kpi-val num ' + (week.n > 0 ? 'pos' : week.n < 0 ? 'neg' : '');
+  $('txWeekSub').textContent = week.t + ' opération(s)';
+  $('txMonth').textContent = money(month.net);
+  $('txMonth').className = 'kpi-val num ' + (month.net > 0 ? 'pos' : month.net < 0 ? 'neg' : '');
+  $('txMonthSub').textContent = month.wins + ' V / ' + month.losses + ' D';
+
+  const ps = (h && h.pstats) || (S.pstats && S.pstats[txMode]) || {};
+  const arr = Object.entries(ps).filter(([name]) => name !== 'AUD/CAD OTC').map(([name, v]) => {
+    const tot = (v.w || 0) + (v.l || 0);
+    return { name, w: v.w || 0, l: v.l || 0, n: +(v.n || 0), wr: tot ? Math.round((v.w / tot) * 100) : 0 };
+  });
+  const gains = arr.filter(x => x.n >= 0).sort((a, b) => b.n - a.n);
+  const losses = arr.filter(x => x.n < 0).sort((a, b) => a.n - b.n);
+
+  const row = x => '<div class="list-row"><div><b>' + esc(x.name) + '</b><div class="muted num">' + x.w + ' V / ' + x.l + ' D · ' + x.wr + ' %</div></div><span class="num ' + (x.n >= 0 ? 'pos' : 'neg') + '" style="font-weight:800">' + money(x.n) + '</span></div>';
+  $('topGains').innerHTML = gains.length ? gains.map(row).join('') : '<p class="muted" style="margin:0">Aucun actif rentable.</p>';
+  $('topLosses').innerHTML = losses.length ? losses.map(row).join('') : '<p class="muted" style="margin:0">Aucun actif déficitaire.</p>';
+
+  const trades = (h && h.trades) || (S.recent_trades && S.recent_trades[txMode]) || [];
+  $('txCount').textContent = trades.length + ' opération' + (trades.length > 1 ? 's' : '');
+  $('txBody').innerHTML = trades.length ? trades.map(t => {
+    const tm = t.ts ? new Date(t.ts * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '–';
+    const stTxt = t.st === 'win' ? 'WIN' : t.st === 'loss' ? 'LOSS' : 'DRAW';
+    return '<tr><td class="num muted">#' + t.i + '</td><td><b>' + esc(t.pair || '—') + '</b></td><td class="' + (t.dir === 'call' ? 'dir-up' : 'dir-down') + '">' + dirLabel(t.dir) + '</td><td class="r num">$' + f2(t.stake) + '</td><td class="r num ' + (t.pnl > 0 ? 'pos' : t.pnl < 0 ? 'neg' : '') + '">' + money(t.pnl) + '</td><td class="num">' + stTxt + '</td><td class="num muted">' + tm + '</td></tr>';
+  }).join('') : '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Aucune opération enregistrée.</td></tr>';
+}
+
+function renderCfg() {
+  if (!S) return;
+  const mgDesc = {
+    x2: 'Double la mise après chaque perte ; revient au lot initial après un gain.',
+    classic: '(Mise initiale + pertes de la série) ÷ rendement de l\'actif.',
+    exact: 'Calibre le lot uniquement pour atteindre la cible TP fixée.'
+  };
+  document.querySelectorAll('#mgChips .chip').forEach(b => {
+    b.classList.toggle('active', b.dataset.mg === (S.mg || 'x2'));
+    b.onclick = () => act('/api/config', { mg: b.dataset.mg });
+  });
+  $('mgDesc').textContent = mgDesc[S.mg || 'x2'];
+
+  const p = (S.pairs && S.pairs[S.p]) || { pay: 85 };
+  const pay = p.pay / 100;
+  let loss = 0; const steps = [];
+  for (let i = 0; i < 4; i++) {
+    let st = S.base;
+    if (loss > 0) st = S.mg === 'x2' ? steps[i - 1] * 2 : S.mg === 'classic' ? Math.ceil((S.base + loss / pay) * 100) / 100 : Math.ceil(((S.goal || 5) + loss) / pay * 100) / 100;
+    st = Math.max(1, Math.round(st * 100) / 100);
+    steps.push(st);
+    loss += st;
+  }
+  $('mgPreview').textContent = 'Série estimée : ' + steps.map(v => '$' + f2(v)).join(' → ');
+
+  const renderChipRow = (id, vals, cur, fmt, key) => {
+    const el = $(id);
+    el.innerHTML = vals.map(v => '<button class="chip' + (v === cur ? ' active' : '') + '" data-v="' + v + '">' + fmt(v) + '</button>').join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => act('/api/config', { [key]: +b.dataset.v }));
+  };
+  renderChipRow('baseChips', BASES, S.base, v => '$' + v, 'base');
+  renderChipRow('goalChips', GOALS, S.goal, v => '$' + v, 'goal');
+  $('alToggle').checked = !!S.alerts;
+
+  const off = new Set(S.sig_off || []);
+  $('cfgAnalyses').innerHTML = SIG_DEFS.map(([k, title, desc]) => {
+    const on = !off.has(k);
+    return '<div class="list-row"><div><b>' + esc(title) + '</b><div class="muted">' + esc(desc) + '</div></div><button class="switch-btn' + (on ? ' on' : '') + '" data-ak="' + k + '"><i></i><span>' + (on ? 'ON' : 'OFF') + '</span></button></div>';
+  }).join('');
+  $('cfgAnalyses').querySelectorAll('[data-ak]').forEach(b => b.onclick = () => {
+    const k = b.dataset.ak;
+    const next = new Set(S.sig_off || []);
+    if (next.has(k)) next.delete(k); else next.add(k);
+    act('/api/config', { sig_off: [...next] });
+  });
+}
+
+function renderAcct() {
+  if (!S) return;
+  const connected = !!(S.conn && (S.conn.demo || S.conn.real));
+  $('acctStatus').textContent = connected ? ('Connecté · ID ' + (S.po_aff_id || 'actif')) : 'Aucun portefeuille connecté.';
+  $('acctDemo').textContent = S.bal.demo != null ? '$' + f2(S.bal.demo) : '–';
+  $('acctReal').textContent = S.bal.real != null ? '$' + f2(S.bal.real) : '–';
+  $('connForm').hidden = connected;
+  $('btnConnect').textContent = connected ? 'Déconnecter le portefeuille' : 'Connecter le portefeuille';
+  $('btnConnect').className = 'btn btn-block ' + (connected ? 'btn-danger' : 'btn-primary');
+}
+
+function render() {
+  if (!S) return;
+  const connected = !!(S.conn && (S.conn.demo || S.conn.real));
+  if (connected === undefined) return;
+  $('connLabel').textContent = connected ? (S.mode === 'real' ? 'Réel' : 'Démo') : 'Portefeuille';
+  $('connBtn').classList.toggle('on', connected);
+  if (S.po_ref_link) { $('authRefLink').href = S.po_ref_link; $('acctPoRefLink').href = S.po_ref_link; }
+  document.querySelectorAll('.adminLink').forEach(e => e.hidden = !S.is_admin);
+  if (!S.connected && !(S.is_admin && view === 'admin')) { $('gateScr').hidden = true; showAuth(true); return; }
+  showAuth(false);
+  if (S.pending) {
+    $('gtT').textContent = 'Accès en attente de validation';
+    $('gtX').textContent = 'Ton SSID est connecté. L\'administrateur doit maintenant approuver ton inscription.';
+    $('gateScr').hidden = false;
+    return;
+  }
+  $('gateScr').hidden = true;
+  if (view === 'home') renderHome();
+  if (view === 'trading') renderTrading();
+  if (view === 'tx') renderTx();
+  if (view === 'cfg') renderCfg();
+  if (view === 'acct') renderAcct();
+}
+
+/* Events */
+$('spGo').onclick = () => { const sp = $('splash'); sp.classList.add('off'); setTimeout(() => sp.remove(), 320); };
+setTimeout(() => { const sp = $('splash'); if (sp) { sp.classList.add('off'); setTimeout(() => sp.remove(), 320); } }, 5000);
+$('gtB').onclick = refresh;
+setInterval(() => { if (!document.hidden && S && S.pending && S.connected) refresh(); }, 10000);
+$('brandHome').onclick = e => { e.preventDefault(); showView('home'); };
+document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => showView(b.dataset.nav));
+$('connBtn').onclick = () => showView('acct');
+
+$('homeModeDemo').onclick = () => act('/api/config', { mode: 'demo' });
+$('homeModeReal').onclick = () => act('/api/config', { mode: 'real' });
+$('btnHomeTrade').onclick = () => showView('trading');
+$('btnHomeTx').onclick = () => showView('tx');
+
+$('goalAddBtn').onclick = () => {
+  const v = parseFloat($('goalInput').value);
+  if (v > 0) { const arr = getGoals(); arr.push(v); $('goalInput').value = ''; setGoals(arr); }
+};
+
+$('trModeDemo').onclick = () => act('/api/config', { mode: 'demo' });
+$('trModeReal').onclick = () => act('/api/config', { mode: 'real' });
+$('btnDirCall').onclick = () => act('/api/config', { dir: 'call' });
+$('btnDirPut').onclick = () => act('/api/config', { dir: 'put' });
+$('btnLaunch').onclick = async () => { const j = await act('/api/start'); if (j) renderTerminal(); };
+$('btnStopSession').onclick = () => act('/api/stop');
+$('btnPauseSession').onclick = () => act('/api/pause');
+$('btnNewTrade').onclick = () => { $('terminalWrap').hidden = true; $('tradingSetup').scrollIntoView({ behavior: 'smooth' }); };
+$('btnSeeTx').onclick = () => showView('tx');
+$('stripOpenTerm').onclick = () => $('terminalWrap').scrollIntoView({ behavior: 'smooth' });
+$('btnRefreshPairs').onclick = async () => { const j = await api('/api/pairs/refresh', 'POST', {}); if (j && j.pairs) { S.pairs = j.pairs; renderPairs(); } };
+$('pairSearch').oninput = renderPairs;
+document.querySelectorAll('#pairGroupFilter button').forEach(b => b.onclick = () => {
+  pairGrp = b.dataset.grp;
+  document.querySelectorAll('#pairGroupFilter button').forEach(x => x.classList.toggle('active', x === b));
+  renderPairs();
+});
+document.querySelectorAll('#sigFilter button').forEach(b => b.onclick = () => {
+  sigFilter = b.dataset.sk;
+  document.querySelectorAll('#sigFilter button').forEach(x => x.classList.toggle('active', x === b));
+  renderSignals();
+});
+
+$('txModeDemo').onclick = () => { txMode = 'demo'; loadTx(); };
+$('txModeReal').onclick = () => { txMode = 'real'; loadTx(); };
+$('alToggle').onchange = e => act('/api/config', { alerts: e.target.checked });
+
+$('btnConnect').onclick = async () => {
+  if (S && (S.conn.demo || S.conn.real)) { await act('/api/disconnect'); return; }
+  await act('/api/connect', { ssid: $('poSsid').value, consent: $('poConsent').checked });
+  $('poSsid').value = '';
+};
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-info]');
+  if (btn && INFO_TEXTS[btn.dataset.info]) {
+    const [t, body] = INFO_TEXTS[btn.dataset.info];
+    openModal(t, '<p style="margin:0">' + esc(body) + '</p>');
+  }
+});
+
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  $('authErr').textContent = '';
+  $('authSubmit').disabled = true;
+  $('authSubmit').textContent = 'Connexion en cours…';
+  const body = { ssid: $('authSsid').value, consent: $('authConsent').checked };
+  const headers = { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' };
+  try {
+    const r = await fetch(inTg ? '/api/connect' : '/api/auth/ssid', { method: 'POST', headers, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) $('authErr').textContent = j.error || 'Connexion impossible.';
+    else {
+      if (j.token) saveToken(j.token);
+      $('authSsid').value = '';
+      await refresh();
+    }
+  } catch (_) { $('authErr').textContent = 'Serveur momentanément indisponible.'; }
+  $('authSubmit').disabled = false;
+  $('authSubmit').textContent = 'Se connecter';
+};
+$('btnLogout').onclick = async () => {
+  if (authToken) await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + authToken } }).catch(() => {});
+  saveToken('');
+  S = null;
+  showAuth(true);
+};
+
+$('authLogoutWrap').hidden = !authToken;
+function adminRow(u) {
+  const state = u.admin ? 'Administrateur' : u.blocked ? 'Bloqué' : !u.approved ? 'En attente' : u.running ? 'En séance' : 'Accepté';
+  const btn = (cls, act, label) => '<button class="btn btn-sm ' + cls + '" data-a="' + act + '" data-u="' + u.uid + '">' + label + '</button>';
+  return '<div class="list-row"><div><b>' + esc(u.name || u.uid) + '</b><div class="muted">' + state + '</div><div class="muted num">ID Pocket Option : ' + esc(u.po_uid || 'pas encore connecté') + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (u.admin ? '' :
+      (!u.approved ? btn('btn-primary', 'approve', 'Accepter') : '') +
+      btn('btn-ghost', u.blocked ? 'unblock' : 'block', u.blocked ? 'Débloquer' : 'Bloquer') +
+      btn('btn-danger', 'delete', 'Supprimer')) + '</div></div>';
+}
+async function adminAction(uid, action, value) {
+  await api('/api/admin/user', 'POST', { uid, action, value });
+  await loadAdmin();
+}
+async function loadAdmin() {
+  const j = await api('/api/admin/users');
+  if (!j) return;
+  const waiting = u => !u.approved && !u.blocked && !u.admin;
+  $('admPending').innerHTML = j.users.filter(waiting).map(adminRow).join('') || '<p class="muted">Aucune demande en attente.</p>';
+  $('admUsers').innerHTML = j.users.filter(u => !waiting(u)).map(adminRow).join('') || '<p class="muted">Aucun utilisateur.</p>';
+  $('view-admin').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const uid = +b.dataset.u, a = b.dataset.a;
+    if (a === 'approve') adminAction(uid, 'approve');
+    else if (a === 'delete') askConfirm('Supprimer cet utilisateur ?', 'Son compte et son historique seront effacés.', () => adminAction(uid, 'delete'));
+    else adminAction(uid, 'block', a === 'block');
+  });
+}
+document.querySelectorAll('.adminGo').forEach(b => b.onclick = () => { showAuth(false); showView('admin'); });
+
+renderAdages();
+refresh();
+setInterval(() => { if (!document.hidden && (view === 'trading' || (S && S.running))) refresh(); }, 2000);
+setInterval(() => { if (!document.hidden && view === 'trading') loadSignals(); }, 6000);
+</script>
+</body>
+</html>
