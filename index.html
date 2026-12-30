@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iMi BMAX — Plateforme de Trading</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27hi%27%20cx%3D%27.36%27%20cy%3D%27.28%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23F4FFC4%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23C6F432%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234F6A0C%27/%3E%3C/radialGradient%3E%3CradialGradient%20id%3D%27fi%27%20cx%3D%27.36%27%20cy%3D%27.28%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FFFFFF%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23F5F7F2%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23B9C6A0%27/%3E%3C/radialGradient%3E%3CradialGradient%20id%3D%27mi%27%20cx%3D%27.36%27%20cy%3D%27.28%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%234A5B22%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%231F2910%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230B0B0C%27/%3E%3C/radialGradient%3E%3CradialGradient%20id%3D%27bi%27%20cx%3D%27.36%27%20cy%3D%27.28%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232A3317%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23121611%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230B0B0C%27/%3E%3C/radialGradient%3E%3CradialGradient%20id%3D%27ei%27%20cx%3D%27.36%27%20cy%3D%27.28%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2346513A%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%230B0B0C%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23000000%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M24%202.5L42.5%2013.2V34.8L24%2045.5L5.5%2034.8V13.2Z%27%20transform%3D%27translate%280%201.8%29%27%20fill%3D%27%2334470A%27/%3E%3Cpath%20d%3D%27M24%202.5L42.5%2013.2V34.8L24%2045.5L5.5%2034.8V13.2Z%27%20fill%3D%27url%28%23bi%29%27%20stroke%3D%27url%28%23hi%29%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27/%3E%3Cg%20class%3D%27sl-float%27%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2739%27%20rx%3D%2710%27%20ry%3D%271.6%27%20fill%3D%27%23000%27%20opacity%3D%27.55%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2725%27%20rx%3D%2713%27%20ry%3D%2711.8%27%20fill%3D%27url%28%23hi%29%27/%3E%3Cpath%20d%3D%27M21%2013.6Q23%2010.8%2024.5%2013.4Q26%2011.4%2027%2014%27%20fill%3D%27url%28%23hi%29%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2726.2%27%20rx%3D%2710.6%27%20ry%3D%278.8%27%20fill%3D%27url%28%23fi%29%27/%3E%3Cpath%20d%3D%27M22%2022.4C20%2021.4%2017%2022.6%2014.2%2027.2C14.6%2029.6%2018%2029.4%2020.2%2027.6C22%2026%2023%2023.6%2022%2022.4Z%27%20fill%3D%27url%28%23mi%29%27/%3E%3Cpath%20d%3D%27M26%2022.4C28%2021.4%2031%2022.6%2033.8%2027.2C33.4%2029.6%2030%2029.4%2027.8%2027.6C26%2026%2025%2023.6%2026%2022.4Z%27%20fill%3D%27url%28%23mi%29%27/%3E%3Cg%20class%3D%27sl-eyes%27%3E%3Ccircle%20cx%3D%2719.6%27%20cy%3D%2725%27%20r%3D%271.9%27%20fill%3D%27url%28%23ei%29%27%20stroke%3D%27%23C6F432%27%20stroke-width%3D%27.4%27/%3E%3Ccircle%20cx%3D%2728.4%27%20cy%3D%2725%27%20r%3D%271.9%27%20fill%3D%27url%28%23ei%29%27%20stroke%3D%27%23C6F432%27%20stroke-width%3D%27.4%27/%3E%3Ccircle%20cx%3D%2720.2%27%20cy%3D%2724.4%27%20r%3D%27.6%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%2724.4%27%20r%3D%27.6%27%20fill%3D%27%23fff%27/%3E%3C/g%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2728.4%27%20rx%3D%272.5%27%20ry%3D%271.7%27%20fill%3D%27url%28%23mi%29%27/%3E%3Cellipse%20cx%3D%2723.3%27%20cy%3D%2727.8%27%20rx%3D%27.8%27%20ry%3D%27.35%27%20fill%3D%27%23fff%27%20opacity%3D%27.5%27/%3E%3Cpath%20d%3D%27M20.8%2031.2Q24%2033.8%2027.2%2031.2%27%20fill%3D%27none%27%20stroke%3D%27%231F2910%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M9%2017.9L39%2012.4%27%20stroke%3D%27%2334470A%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M9%2017.3L39%2011.8%27%20stroke%3D%27%23C6F432%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M10%2016.5L38%2011.3%27%20stroke%3D%27%23F4FFC4%27%20stroke-width%3D%27.6%27%20stroke-linecap%3D%27round%27/%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M14.5%2024C11.5%2022%2011.5%2018.5%2013.5%2016M33.5%2024C36.5%2021%2036.5%2016.5%2034.5%2012.8%27%20stroke%3D%27%234F6A0C%27%20stroke-width%3D%274.2%27/%3E%3Cpath%20d%3D%27M14.2%2023.6C11.6%2021.6%2011.6%2018.6%2013.3%2016.3M33.6%2023.4C36.1%2020.6%2036.1%2016.6%2034.4%2013.2%27%20stroke%3D%27%239BC21F%27%20stroke-width%3D%272.4%27/%3E%3Cpath%20d%3D%27M13%2015.2l-.6%203M15.2%2014.8l-.4%203M34%2011.7l-.4%203M36.2%2011.3l-.2%203%27%20stroke%3D%27%23F5F7F2%27%20stroke-width%3D%271%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#0B0B0C;
+  --surface:#121316;
+  --surface-2:#17191D;
+  --surface-hover:#1D2026;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#F5F7F2;
+  --muted:#A1A7B3;
+  --soft:#6E7582;
+  --lime:#C6F432;
+  --lime-soft:rgba(198,244,50,.12);
+  --emerald:#10B981;
+  --emerald-soft:rgba(16,185,129,.14);
+  --red:#EF4444;
+  --red-soft:rgba(239,68,68,.14);
+  --amber:#F59E0B;
+  --ink:#0B0B0C;
+  --font-sans:'Manrope',system-ui,-apple-system,sans-serif;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{font-size:12.5px}
+@media(min-width:640px){html{font-size:13.5px}}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);line-height:1.48;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:var(--text)}
+button{cursor:pointer;background:transparent;border:0;border-radius:10px;transition:opacity .15s,background-color .15s,color .15s,filter .15s,transform .15s}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px}
+input:focus,textarea:focus{border-color:var(--lime);outline:none}
+input[type="checkbox"]{width:18px;height:18px;accent-color:var(--lime);flex:none}
+.shell{max-width:1120px;margin:0 auto;padding:14px 14px 20px}
+@media(min-width:640px){.shell{padding:20px 24px 24px}}
+
+/* ===== 5 VISUAL EFFECTS: ORBIT, COLLAGE, HEADLINE, GLASS, LIQUID-GRAPH ===== */
+@keyframes orbit-spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.fx-orbit{animation:orbit-spin 16s linear infinite;transform-origin:center}
+
+.fx-collage-lime{display:inline-block;background:#C6F432;color:#0B0B0C;padding:.04em .36em;border-radius:.38rem;transform:rotate(-1.5deg);box-shadow:4px 4px 0 rgba(239,68,68,.55);font-weight:800}
+.fx-collage-red{display:inline-block;background:#EF4444;color:#fff;padding:.04em .36em;border-radius:.38rem;transform:rotate(1.4deg);box-shadow:-4px 4px 0 rgba(198,244,50,.45);font-weight:800}
+
+@keyframes headline-rise{0%{opacity:0;transform:translate3d(0,16px,0) scale(.985);filter:blur(4px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.fx-headline{animation:headline-rise .55s cubic-bezier(.22,1,.36,1) both}
+
+.fx-glass{background:linear-gradient(145deg,rgba(255,255,255,.065) 0%,rgba(18,19,22,.78) 55%,rgba(12,13,16,.88) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 32px -12px rgba(0,0,0,.6);border-radius:18px}
+.fx-glass-lime{background:linear-gradient(145deg,rgba(198,244,50,.16) 0%,rgba(18,22,16,.82) 60%,rgba(11,13,11,.9) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(198,244,50,.3),0 12px 32px -12px rgba(0,0,0,.6);border-radius:18px}
+.fx-glass-red{background:linear-gradient(145deg,rgba(239,68,68,.15) 0%,rgba(22,14,15,.84) 60%,rgba(13,11,12,.9) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(239,68,68,.28),0 12px 32px -12px rgba(0,0,0,.6);border-radius:18px}
+
+.fx-liquid-graph{position:relative;overflow:hidden;background:radial-gradient(circle at 20% 0%,rgba(198,244,50,.11),transparent 52%),radial-gradient(circle at 90% 100%,rgba(16,185,129,.1),transparent 52%),rgba(11,13,17,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(16,185,129,.12),0 16px 40px -18px rgba(0,0,0,.8);border-radius:20px}
+.fx-liquid-graph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.05) 0%,transparent 35%,transparent 70%,rgba(255,255,255,.03) 100%)}
+
+@keyframes pulse-soft{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(.97)}}
+.fx-pulse{animation:pulse-soft 2s ease-in-out infinite}
+
+/* Splash, Gate & Auth */
+#splash,#gateScr{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#splash.off{opacity:0;pointer-events:none;transition:opacity .3s ease}
+#splash img{width:100%;max-width:320px;border-radius:18px}
+#splash .brand-sub{margin-top:14px;font:700 11px/1 var(--font-mono);letter-spacing:.18em;color:var(--lime);text-transform:uppercase}
+#splash p{max-width:400px;color:var(--muted);margin:10px 0 22px;font-size:13px}
+#gateScr .gate-title{font:700 22px/1.2 var(--font-display);margin:12px 0 8px}
+
+/* Slim Top Header + Fixed Bottom Navigation Bar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,11,12,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(min-width:640px){.topbar-in{padding:9px 24px}}
+.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none;text-decoration:none;color:var(--text);font:800 14px/1 var(--font-sans);letter-spacing:-.02em}
+.brand em{color:var(--lime);font-family:var(--font-display);font-style:italic;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:6px;flex:none}
+.mode-pill{display:inline-flex;gap:2px;padding:3px;background:var(--surface);border-radius:9px}
+.mode-pill button{padding:5px 10px;border-radius:7px;font:700 11px/1 var(--font-sans);color:var(--muted)}
+.mode-pill button.active-demo{background:var(--lime);color:var(--ink)}
+.mode-pill button.active-real{background:var(--text);color:var(--ink)}
+.conn-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:9px;font:700 11px/1 var(--font-sans);white-space:nowrap;flex:none;background:var(--surface);color:var(--text)}
+.conn-btn.on{background:var(--lime-soft);color:var(--lime)}
+
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:45;background:rgba(11,11,12,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bottom-nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bottom-nav-in.has-admin{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;border-radius:12px;color:var(--muted)}
+.bottom-nav button span{font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.bottom-nav button.active{background:var(--lime-soft);color:var(--lime)}
+
+/* Buttons & Badges */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:12px;font:700 12px/1 var(--font-sans);background:var(--surface-2);color:var(--text);white-space:nowrap;text-decoration:none}
+.btn-primary{background:var(--lime);color:var(--ink);font-weight:800}
+.btn-primary:hover:not(:disabled){filter:brightness(1.05)}
+.btn-call{background:var(--emerald);color:#07120D;font-weight:800;font-size:15px;padding:14px 16px}
+.btn-put{background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:14px 16px}
+.btn-pause{background:rgba(245,158,11,.2);color:#FCD34D;font-weight:800;font-size:15px;padding:14px 16px}
+.btn-danger{background:var(--red);color:#fff;font-weight:800}
+.btn-danger-soft{background:var(--red-soft);color:#FCA5A5;font-weight:800}
+.btn-ghost{background:var(--surface);color:var(--text)}
+.btn-sm{padding:7px 11px;font-size:11px;border-radius:9px}
+.btn-block{width:100%}
+.info-btn{width:26px;height:26px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font:700 12px/1 Georgia,serif;color:var(--muted);background:var(--surface);flex:none}
+.info-btn:hover{color:var(--lime)}
+
+/* Typography & Layout */
+.section{display:flex;flex-direction:column;gap:18px}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.h1{font:800 clamp(1.5rem,3.6vw,2.4rem)/1.1 var(--font-sans);letter-spacing:-.025em;margin:0}
+.h2{font:800 16px/1.2 var(--font-sans);letter-spacing:-.015em;margin:0}
+.h3{font:800 13px/1.2 var(--font-sans);margin:0}
+.kicker{font:700 10px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:block}
+.muted{color:var(--muted);font-size:12px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seg{display:inline-flex;gap:3px;padding:3px;background:var(--surface);border-radius:10px}
+.seg button{border-radius:8px;padding:7px 12px;font:700 11.5px/1 var(--font-sans);color:var(--muted);white-space:nowrap}
+.seg button.active{background:var(--lime);color:var(--ink);font-weight:800}
+.errbar{color:#FCA5A5;font:600 12px/1.4 var(--font-sans);min-height:0;margin:0}
+.errbar:not(:empty){margin-bottom:10px}
+.pos{color:var(--emerald)}
+.neg{color:var(--red)}
+.lime{color:var(--lime)}
+
+/* Accueil Hero Carousel (silent, no label pills, balanced height) */
+.slide-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slide-bars button{height:5px;padding:0;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+.slide-bars button i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .12s linear;width:0%}
+.hero-stage{min-height:390px;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;position:relative}
+@media(min-width:640px){.hero-stage{min-height:420px;padding:30px 28px}}
+.hero-center{position:relative;z-index:2;max-width:680px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.tag-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.kpi-card{padding:14px 16px}
+.kpi-val{font:800 clamp(1.35rem,2.6vw,1.9rem)/1.1 var(--font-mono);letter-spacing:-.03em;margin:6px 0 3px}
+.chart-surface{padding:16px}
+.chart-surface svg{display:block;width:100%;height:auto}
+.adage-bar{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adage-txt{font:italic 13px/1.4 var(--font-display);color:#E5E7EB}
+.carousel-dots{display:flex;gap:5px;flex:none}
+.carousel-dots button{width:7px;height:7px;padding:0;border-radius:50%;background:rgba(255,255,255,.22)}
+.carousel-dots button.active{width:18px;border-radius:99px;background:var(--lime)}
+.goal-row{padding:10px 0;border-bottom:1px solid var(--line)}
+.goal-row:last-child{border-bottom:0}
+.progress{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:6px}
+.progress>i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .3s ease}
+
+/* Marché: Assets & Signals & Compact Session */
+.active-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;background:var(--lime-soft);color:var(--lime);font:800 11.5px/1 var(--font-sans)}
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.pair-card{width:100%;text-align:left;padding:14px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pair-card:hover{filter:brightness(1.1)}
+.pair-left{display:flex;align-items:center;gap:10px;min-width:0}
+.pair-name{font:800 16px/1.15 var(--font-sans);letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pair-pay{font:800 13px/1 var(--font-mono);white-space:nowrap}
+.pair-pay.high{color:var(--emerald)}
+.pair-pay.low{color:var(--muted)}
+.dir-up{color:var(--emerald);font-weight:700}
+.dir-down{color:var(--red);font-weight:700}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.search-row input{max-width:240px}
+
+.marquee{overflow:hidden;border-radius:12px;background:rgba(18,19,22,.7);padding:9px 0}
+.marquee-track{display:flex;width:max-content;gap:28px;white-space:nowrap;animation:mq 34s linear infinite}
+.marquee-track span{font:italic 12px/1 var(--font-display);color:var(--muted)}
+.marquee-track b{color:var(--lime);font-family:var(--font-sans);font-style:normal;margin-right:6px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.signal-item{width:100%;text-align:left;padding:14px;border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.signal-item:hover{filter:brightness(1.1)}
+.sig-badge{font:800 10px/1 var(--font-mono);padding:5px 8px;border-radius:6px;white-space:nowrap}
+.sig-badge.up{background:var(--emerald);color:#07120D}
+.sig-badge.down{background:var(--red);color:#fff}
+
+/* Compact Terminal */
+.terminal{padding:14px 16px}
+.term-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.term-pair{font:800 19px/1.15 var(--font-sans);letter-spacing:-.02em}
+@media(min-width:640px){.term-pair{font-size:21px}}
+.dir-badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font:800 10px/1 var(--font-mono)}
+.dir-badge.buy{background:var(--emerald-soft);color:var(--emerald)}
+.dir-badge.sell{background:var(--red-soft);color:#FCA5A5}
+.status-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:7px;font:800 10px/1 var(--font-mono);background:var(--surface-2);color:var(--text)}
+.status-badge.tp{background:var(--emerald-soft);color:var(--emerald)}
+.term-chart{background:rgba(9,12,16,.88);border-radius:12px;padding:6px;margin:10px 0}
+.term-chart svg{display:block;width:100%;height:155px}
+@media(min-width:640px){.term-chart svg{height:205px}}
+.mom-bars{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 12px}
+.mom-bars i{height:6px;border-radius:2px;background:rgba(255,255,255,.07)}
+.mom-bars i.buy{background:var(--emerald)}
+.mom-bars i.sell{background:var(--red)}
+.term-metrics-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.term-metric .val{font:800 15px/1.2 var(--font-mono);margin-top:3px}
+
+/* Tables & Lists */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font:700 10px/1 var(--font-sans);text-transform:uppercase;letter-spacing:.06em}
+td.r,th.r{text-align:right}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+
+/* Switches, Chips, Partners */
+.switch-btn{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;font:700 11px/1 var(--font-mono);color:var(--muted);background:var(--surface)}
+.switch-btn i{width:16px;height:16px;border-radius:50%;background:#64748B}
+.switch-btn.on{color:var(--lime);background:var(--lime-soft)}
+.switch-btn.on i{background:var(--lime)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 14px;border-radius:10px;font:800 12px/1 var(--font-mono);background:var(--surface);color:var(--muted)}
+.chip.active{background:var(--lime);color:var(--ink)}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+
+/* Modals */
+.modal-bg{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:460px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:18px;padding:20px;max-height:85vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.modal-head h3{font:800 15px/1.2 var(--font-sans);margin:0}
+.modal-body{color:#D1D5DB;font-size:12.5px;line-height:1.6}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+@media(max-width:860px){
+  .grid-3,.grid-2{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .pair-grid,.signal-grid{grid-template-columns:1fr}
+  .adage-bar{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.fx-orbit,.fx-headline,.fx-pulse{animation:none!important}
+}
+/* Paresseux en relief anime */
+#splash{z-index:130}
+.sl-stage{position:relative;width:270px;height:270px;display:flex;align-items:center;justify-content:center;perspective:700px}
+.sl-stage::before{content:"";position:absolute;inset:25px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.38),transparent 68%);animation:pulse-soft 2.4s ease-in-out infinite}
+.sl-3d{position:relative;animation:sl-turn 4s ease-in-out infinite;filter:drop-shadow(0 18px 16px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(198,244,50,.3))}
+.sl-ring{position:absolute;inset:4px;border-radius:50%;border:2px solid transparent;border-top-color:#C6F432;border-bottom-color:rgba(198,244,50,.25);animation:sl-orbit 3s linear infinite}
+.sl-ring.two{inset:18px;border-width:1px;animation:sl-orbit 5s linear infinite reverse}
+.sl-float{animation:sl-float 2.6s ease-in-out infinite}
+.sl-eyes{transform-origin:24px 25px;animation:sl-blink 3.4s infinite}
+@keyframes sl-turn{0%,100%{transform:rotateY(-18deg) rotateX(7deg)}50%{transform:rotateY(18deg) rotateX(-5deg)}}
+@keyframes sl-orbit{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes sl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
+@keyframes sl-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.sl-3d,.sl-ring,.sl-float,.sl-eyes,.sl-stage::before{animation:none!important}}
+/* mode leger */
+body{zoom:.88}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body *:not(#splash):not(#splash *){animation:none!important;box-shadow:none!important}
+.term-chart,.term-chart svg{height:auto!important;max-height:none!important;width:100%}
+body{zoom:.8}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div id="splashLogo" role="img" aria-label="Paresseux iMi BMAX"></div>
+  <div class="brand-sub">iMi BMAX · Pocket Option</div>
+  <p>Plateforme de trading discipliné : visibilité totale des actifs, signaux multi-analyses et suivi exécutif.</p>
+  <button class="btn btn-primary" id="spGo">Accéder à la plateforme</button>
+</div>
+
+<div id="gateScr" hidden>
+  <div id="gtI" style="font-size:44px">⏳</div>
+  <div class="gate-title" id="gtT"></div>
+  <p class="muted" id="gtX" style="max-width:380px"></p>
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <button class="btn btn-primary" id="gtB">Actualiser</button>
+    <button class="btn btn-ghost" id="gtC" hidden>Contacter la direction</button>
+  </div>
+</div>
+
+<div id="authScr" hidden style="position:fixed;inset:0;z-index:110;background:var(--bg);overflow-y:auto;padding:28px 16px">
+  <div style="max-width:420px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px">
+      <span id="authBrandLogo"></span>
+      <span class="brand" style="font-size:22px">iMi <em>BMAX</em></span>
+    </div>
+    <div class="fx-glass" style="padding:18px;margin-bottom:16px">
+      <h2 class="h3" style="margin:0 0 6px">1. Crée ton compte Pocket Option</h2>
+      <p class="muted" style="margin:0 0 12px">Pas encore de compte ? Crée-le ici.</p>
+      <a id="authRefLink" href="https://u3.shortink.io/register?utm_campaign=873648&utm_source=affiliate&utm_medium=sr&a=SvDENKgyK8gU3U&al=1811306&ac=myzimindoza&cid=991602&code=MYZIMIND" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block">Créer un compte Pocket Option</a>
+    </div>
+    <form id="authForm" class="fx-glass-lime" style="padding:18px">
+      <h2 class="h3" style="margin:0 0 6px">2. Connecte-toi avec ton SSID</h2>
+      <p class="muted" style="margin:0 0 12px">Colle le message complet qui commence par 42["auth". Il donne accès à ton compte : ne le partage nulle part ailleurs.</p>
+      <textarea id="authSsid" rows="4" required spellcheck="false" aria-label="SSID Pocket Option" placeholder='42["auth",{"session":"...","isDemo":1,"uid":123,"platform":2}]' style="font-family:var(--font-mono);font-size:11px"></textarea>
+      <label style="display:flex;gap:10px;margin:12px 0;cursor:pointer;align-items:flex-start"><input id="authConsent" type="checkbox" required><span class="muted">J'autorise l'enregistrement chiffré de ma session et les ordres que je lance depuis l'application.</span></label>
+      <p id="authErr" class="errbar" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="authSubmit" type="submit">Se connecter</button>
+    </form>
+    <button type="button" class="btn btn-ghost btn-block adminLink adminGo" hidden style="margin-top:12px">Administration</button>
+  </div>
+</div>
+
+<!-- Slim Top Header -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="#" class="brand" id="brandHome">
+      <span id="topBrandLogo"></span>
+      <span>iMi <em>BMAX</em></span>
+    </a>
+    <div class="top-actions">
+      <div class="mode-pill" role="group" aria-label="Mode de compte">
+        <button id="topModeDemo" type="button">Démo</button>
+        <button id="topModeReal" type="button">Réel</button>
+      </div>
+      <button class="conn-btn" id="connBtn" aria-label="Portefeuille" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span id="connLabel">Portefeuille</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <p id="err" class="errbar" role="alert"></p>
+
+  <!-- ===== ACCUEIL ===== -->
+  <section id="view-home" class="section">
+    <!-- Silent animated presentation carousel (no top label pills) -->
+    <div class="slide-bars" aria-label="Progression présentation">
+      <button type="button" data-slide="0" aria-label="Diapositive 1"><i id="sbar0"></i></button>
+      <button type="button" data-slide="1" aria-label="Diapositive 2"><i id="sbar1"></i></button>
+      <button type="button" data-slide="2" aria-label="Diapositive 3"><i id="sbar2"></i></button>
+    </div>
+
+    <div class="fx-liquid-graph hero-stage">
+      <div style="position:absolute;right:-70px;top:-70px;width:210px;height:210px;opacity:.18;pointer-events:none">
+        <svg viewBox="0 0 200 200" class="fx-orbit" style="width:100%;height:100%"><circle cx="100" cy="100" r="88" fill="none" stroke="#C6F432" stroke-width="1.5" stroke-dasharray="8 12"/><circle cx="100" cy="12" r="5" fill="#C6F432"/></svg>
+      </div>
+
+      <!-- Slide 0 -->
+      <div id="heroSlide0" class="hero-center">
+        <div class="fx-headline" style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <span id="heroBrandLogo"></span>
+          <span style="font:800 18px/1 var(--font-sans)">iMi <em class="lime" style="font-family:var(--font-display)">BMAX</em></span>
+        </div>
+        <h1 class="h1 fx-headline">La meilleure plateforme de <span class="fx-collage-lime">trading binaire</span></h1>
+        <div class="tag-row">
+          <span class="fx-glass-lime" style="padding:8px 14px;color:var(--lime)">Performant</span>
+          <span class="fx-collage-red" style="padding:8px 14px;border-radius:12px">Professionnel</span>
+          <span class="fx-glass" style="padding:8px 14px">Temps réel</span>
+        </div>
+        <p style="margin:18px 0 0;max-width:480px;font:italic 14px/1.55 var(--font-display);color:rgba(245,247,242,.9)">« Les marchés vous appartiennent. Foncez sans peur et créez votre empire. »</p>
+        <div class="grid-3" style="width:100%;max-width:420px;margin-top:18px;gap:8px">
+          <div class="fx-glass" style="padding:9px;border-radius:12px"><div class="num lime" style="font-weight:800;font-size:14px">100%</div><div class="kicker" style="margin-top:3px">Automatique</div></div>
+          <div class="fx-glass" style="padding:9px;border-radius:12px"><div class="num pos" style="font-weight:800;font-size:14px" id="heroPairCount">69</div><div class="kicker" style="margin-top:3px">Actifs</div></div>
+          <div class="fx-glass" style="padding:9px;border-radius:12px"><div class="num" style="font-weight:800;font-size:14px">9</div><div class="kicker" style="margin-top:3px">Moteurs</div></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnNextSlide" style="margin-top:18px">Découvrir la suite →</button>
+      </div>
+
+      <!-- Slide 1: $10 -> $1,000 Progression -->
+      <div id="heroSlide1" class="hero-center" hidden style="max-width:760px;width:100%">
+        <span class="fx-collage-lime" style="font-size:10px;text-transform:uppercase;letter-spacing:.1em">Exemple théorique à +25 %/jour sans perte · non garanti</span>
+        <h2 class="h1" style="margin-top:10px">De <span class="num lime">$10</span> à <span class="num pos">$1 000</span></h2>
+        <div class="fx-glass-lime" style="width:100%;max-width:420px;padding:16px;margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span class="kicker" id="simDayLbl">Jour 1 / 21</span>
+            <span class="num pos" style="font-weight:800;font-size:12px" id="simGainLbl">+$2.50</span>
+          </div>
+          <div class="num lime" style="font-size:34px;font-weight:800;margin-top:4px" id="simEndVal">$12</div>
+          <div class="num muted" style="font-size:11px;margin-top:2px" id="simRangeLbl">$10.00 → $12.50</div>
+        </div>
+        <div id="simStepChips" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px"></div>
+      </div>
+
+      <!-- Slide 2: Contrôle -->
+      <div id="heroSlide2" class="hero-center" hidden>
+        <span class="fx-collage-red" style="font-size:10px;text-transform:uppercase;letter-spacing:.1em">Discipline · Puissance</span>
+        <h2 class="h1" style="margin-top:14px">Vous avez <span class="fx-collage-lime">le contrôle</span> !</h2>
+        <p style="margin:14px 0 0;font-weight:700;font-size:14px">Réalisez vos rêves avec <span class="lime" style="font-family:var(--font-display);font-style:italic">iMi BMAX</span></p>
+        <p style="margin:8px 0 0;font:italic 13px/1.5 var(--font-display);color:var(--muted)">« Chaque trade change votre vie. »</p>
+        <button type="button" class="btn btn-primary" id="btnSlideMarket" style="margin-top:20px">Ouvrir le Marché →</button>
+      </div>
+    </div>
+
+    <!-- Adage Banner -->
+    <div class="fx-glass adage-bar" aria-live="polite">
+      <div class="adage-txt" id="homeAdage"></div>
+      <div class="carousel-dots" id="homeDots"></div>
+    </div>
+
+    <!-- 3 Glass KPIs -->
+    <div class="grid-3">
+      <div class="fx-glass kpi-card">
+        <span class="kicker">Performance du jour</span>
+        <div class="kpi-val num" id="kpiDay">$0.00</div>
+        <div class="muted" id="kpiDaySub">0 opération aujourd'hui</div>
+      </div>
+      <div class="fx-glass kpi-card">
+        <span class="kicker">Bilan mensuel</span>
+        <div class="kpi-val num" id="kpiMonth">$0.00</div>
+        <div class="muted" id="kpiMonthSub">0 V / 0 D ce mois</div>
+      </div>
+      <div class="fx-glass-lime kpi-card">
+        <span class="kicker">Objectif atteint</span>
+        <div class="kpi-val num lime" id="kpiGoal">0 %</div>
+        <div class="muted" id="kpiGoalSub">Cible non définie</div>
+      </div>
+    </div>
+
+    <!-- 2 Liquid-Glass Equity Curves -->
+    <div class="grid-2" aria-label="Graphiques de performance">
+      <div class="fx-liquid-graph chart-surface">
+        <span class="kicker" style="margin-bottom:8px">Évolution du solde</span>
+        <svg id="homeWeekSvg" viewBox="0 0 320 180" role="img" aria-label="Courbe du solde"></svg>
+      </div>
+      <div class="fx-liquid-graph chart-surface">
+        <span class="kicker" style="margin-bottom:8px">Évolution de la séance du jour</span>
+        <svg id="homeDaySvg" viewBox="0 0 320 180" role="img" aria-label="Courbe des résultats depuis ce matin"></svg>
+      </div>
+    </div>
+
+    <!-- Primary Actions -->
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button class="btn btn-primary" id="btnHomeTrade" type="button">Marché →</button>
+      <button class="btn btn-ghost" id="btnHomeTx" type="button">Opérations</button>
+    </div>
+
+    <!-- Objectifs journaliers -->
+    <div class="fx-glass" id="homeGoalsCard" style="padding:16px">
+      <div class="head-row" style="margin-bottom:10px">
+        <h2 class="h2">Objectifs journaliers</h2>
+        <button class="info-btn" data-info="goals" aria-label="Aide sur les objectifs" type="button">ℹ</button>
+      </div>
+      <div id="goalsList"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input id="goalInput" type="number" min="1" step="0.5" placeholder="Nouvelle cible en USD (ex. 10)">
+        <button class="btn btn-primary" id="goalAddBtn" type="button">Ajouter</button>
+      </div>
+    </div>
+
+    <!-- Footer Support + FAQ + Conditions d'utilisation -->
+    <footer class="fx-glass" style="padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div class="h3">Contact Support</div>
+        <div class="muted" style="font-size:11px">Assistance directe 7j/7</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <a href="https://t.me/iMiBMAX_bot" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Telegram</a>
+        <a href="mailto:galaxievoka@gmail.com?subject=Support%20iMi%20BMAX" class="btn btn-ghost btn-sm">Email</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnOpenFaqModal">FAQ</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnOpenTermsModal">Conditions d'utilisation</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===== MARCHÉ ===== -->
+  <section id="view-trading" class="section" hidden>
+    <!-- Top Market Bar -->
+    <div class="head-row">
+      <div class="seg" id="marketSubTabs">
+        <button type="button" id="tabAssets" class="active">Actifs disponibles</button>
+        <button type="button" id="tabSignals">Signaux analytiques</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div id="activeStrip" hidden>
+          <button type="button" class="active-pill fx-pulse" id="stripOpenTerm">
+            <span id="stripPair"></span> · <span id="stripDir"></span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm lime" id="btnOpenPlanning">⚙ Planning</button>
+      </div>
+    </div>
+
+    <!-- PANE 1: ACTIFS DISPONIBLES -->
+    <div id="marketAssetsPane" class="section">
+      <div class="search-row">
+        <div class="seg" id="payoutBandTabs">
+          <button type="button" data-band="high" class="active">Rendement ≥ 80 % (<span id="countHigh">0</span>)</button>
+          <button type="button" data-band="low">Rendement &lt; 80 % (<span id="countLow">0</span>)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <input id="pairSearch" type="search" placeholder="Filtrer un actif…">
+          <button class="btn btn-ghost btn-sm" id="btnRefreshPairs" type="button">Actualiser</button>
+        </div>
+      </div>
+
+      <div class="seg" id="pairGroupFilter" style="align-self:flex-start;overflow-x:auto;max-width:100%">
+        <button data-grp="all" class="active" type="button">Tous</button>
+        <button data-grp="dev" type="button">Devises</button>
+        <button data-grp="cry" type="button">Crypto &amp; Mat.</button>
+        <button data-grp="act" type="button">Actions</button>
+      </div>
+
+      <div class="pair-grid" id="pairsHigh"></div>
+      <div class="pair-grid" id="pairsLow" hidden></div>
+    </div>
+
+    <!-- PANE 2: SIGNAUX ANALYTIQUES -->
+    <div id="marketSignalsPane" class="section" hidden>
+      <div class="marquee" aria-label="Principes de discipline">
+        <div class="marquee-track" id="sigMarquee"></div>
+      </div>
+
+      <div class="head-row">
+        <div>
+          <h2 class="h2">Signaux analytiques</h2>
+          <div class="muted">Un toucher sur un signal lance le trading.</div>
+        </div>
+        <button class="info-btn" data-info="signals" aria-label="Aide sur les signaux" type="button">ℹ</button>
+      </div>
+
+      <div class="seg" id="sigTfSeg" style="overflow-x:auto;max-width:100%">
+        <button data-tf="0" class="active" type="button">Actuel 5s</button><button data-tf="15" type="button">15s</button><button data-tf="20" type="button">20s</button><button data-tf="30" type="button">30s</button><button data-tf="60" type="button">1 min</button><button data-tf="120" type="button">2 min</button><button data-tf="180" type="button">3 min</button>
+      </div>
+      <div class="seg" id="sigFilter" style="overflow-x:auto;max-width:100%">
+        <button data-sk="all" class="active" type="button">Tous</button>
+        <button data-sk="trend" type="button">Alignement multi-UT</button>
+        <button data-sk="sr" type="button">Plancher/Plafond</button>
+        <button data-sk="wm" type="button">Double W/M</button>
+        <button data-sk="pb" type="button">Pullback EMA</button>
+        <button data-sk="sq" type="button">Squeeze</button>
+        <button data-sk="pa" type="button">Pin Bar</button>
+        <button data-sk="zz" type="button">Zigzag</button>
+        <button data-sk="rb" type="button">Rebond BB</button>
+        <button data-sk="imp" type="button">Impulsion</button>
+      </div>
+      <div class="muted" id="tfNote"></div>
+      <div class="signal-grid" id="signalsList"></div>
+    </div>
+
+    <!-- PANE 3: SESSION COMPACTE (TERMINAL + CONTRÔLES) -->
+    <div id="marketSessionPane" class="section" hidden>
+      <div class="head-row">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnBackToMarket">← Marché</button>
+        <button type="button" class="btn btn-ghost btn-sm lime" id="btnOpenPlanning2" hidden>⚙ Planning</button>
+      </div>
+
+      <div id="terminalWrap" class="fx-liquid-graph terminal">
+        <div class="term-head">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <span id="termPairLogo"></span>
+            <div style="min-width:0">
+              <div class="term-pair" id="termPair">EUR/USD OTC</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+                <span class="dir-badge buy" id="termDirBadge">BUY / CALL</span>
+                <span class="kicker" id="termModeBadge" style="margin:0">DÉMO</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="status-badge" id="termStatusBadge">PRÊT</span>
+            <button class="info-btn" data-info="terminal" aria-label="Aide sur le terminal" type="button">ℹ</button>
+          </div>
+        </div>
+
+        <div class="term-chart">
+          <svg id="termSvg" viewBox="0 0 640 340" role="img" aria-label="Graphique en bougies"></svg>
+          <div class="muted" style="font-size:11px">Zones FVG, liquidité, TP et SL : repères visuels. Ils ne ferment pas l'ordre, qui expire à 5s.</div>
+        </div>
+
+        <div class="head-row" style="margin-bottom:4px">
+          <span class="kicker" style="margin:0">Force &amp; Momentum</span>
+          <span class="num" style="font-weight:700;font-size:11px" id="momText">50 % Acheteurs</span>
+        </div>
+        <div class="mom-bars" id="momBars"></div>
+
+        <!-- 3-column metrics (Net | Réussite | Lot) -->
+        <div class="term-metrics-3">
+          <div class="term-metric"><span class="kicker">Net</span><div class="val num" id="tmNet">$0.00</div></div>
+          <div class="term-metric"><span class="kicker">Réussite</span><div class="val num" id="tmWr">–</div></div>
+          <div class="term-metric"><span class="kicker">Lot</span><div class="val num lime" id="tmLot">$1.00</div></div>
+        </div>
+      </div>
+
+      <!-- Session Action Bar: Sens du marché -> Négocier -> Suspendre / Encaisser -->
+      <div id="tradingSetup" class="fx-glass" style="padding:14px">
+        <div id="tradeLimitLine" class="muted" style="margin-bottom:8px;color:#FCA5A5"></div>
+        <div id="tradeSelSummary" class="muted" hidden></div>
+
+        <!-- Step 1: Sens du marché -->
+        <div id="dirChoiceBox">
+          <span class="kicker lime" style="margin-bottom:10px">Sens du marché</span>
+          <div class="grid-2" style="gap:10px">
+            <button class="btn btn-call" id="btnDirCall" type="button">↗ BUY / CALL</button>
+            <button class="btn btn-put" id="btnDirPut" type="button">↘ SELL / PUT</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Négocier (visible once direction chosen) -->
+        <div id="launchBox" hidden style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="dir-badge buy" id="chosenDirBadge">BUY / CALL</span>
+            <button type="button" class="muted" id="btnChangeDir" style="text-decoration:underline">Changer</button>
+          </div>
+          <button class="btn btn-primary" id="btnLaunch" type="button" style="padding:13px 26px;font-size:15px">▶ Négocier</button>
+        </div>
+
+        <!-- Step 3: Active session -> Suspendre / Encaisser -->
+        <div id="termRunActions" class="grid-2" style="gap:10px" hidden>
+          <button class="btn btn-pause" id="btnPauseSession" type="button">⏸ Suspendre</button>
+          <button class="btn btn-danger" id="btnStopSession" type="button" style="font-size:15px;padding:14px 16px">Encaisser</button>
+        </div>
+
+        <!-- Step 4: Session ended -->
+        <div id="termEndActions" class="grid-2" style="gap:10px;margin-top:10px" hidden>
+          <button class="btn btn-primary" id="btnNewTrade" type="button">Nouvelle séance</button>
+          <button class="btn btn-ghost" id="btnSeeTx" type="button">Voir Opérations</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPÉRATIONS ===== -->
+  <section id="view-tx" class="section" hidden>
+    <div class="head-row">
+      <h1 class="h1" style="font-size:22px">Registre des <span class="fx-collage-lime" style="font-family:var(--font-display);font-style:italic">opérations</span></h1>
+      <div class="seg">
+        <button id="txModeDemo" type="button">Démo</button>
+        <button id="txModeReal" type="button">Réel</button>
+      </div>
+    </div>
+
+    <!-- Tarte du jour + KPIs -->
+    <div class="grid-2" style="align-items:stretch">
+      <div class="fx-liquid-graph" style="padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <span class="kicker" style="margin-bottom:6px">Tarte du jour · Objectif journalier</span>
+        <svg id="txGoalPieSvg" width="176" height="176" viewBox="0 0 180 180" role="img" aria-label="Tarte du jour objectif"></svg>
+        <div id="txGoalLegend" style="display:flex;gap:14px;font-size:11px;font-weight:700;margin-top:4px"></div>
+      </div>
+
+      <div class="section" style="gap:10px">
+        <div class="fx-glass kpi-card"><span class="kicker">Aujourd'hui</span><div class="kpi-val num" id="txToday">$0.00</div><div class="muted" id="txTodaySub">0 opération</div></div>
+        <div class="fx-glass kpi-card"><span class="kicker">7 derniers jours</span><div class="kpi-val num" id="txWeek">$0.00</div><div class="muted" id="txWeekSub">0 opération</div></div>
+        <div class="fx-glass-lime kpi-card"><span class="kicker">Mois en cours</span><div class="kpi-val num" id="txMonth">$0.00</div><div class="muted" id="txMonthSub">0 V / 0 D</div></div>
+      </div>
+    </div>
+
+    <!-- Rentabilité par actif -->
+    <div class="grid-2">
+      <div class="fx-glass-lime" style="padding:16px">
+        <div class="head-row" style="margin-bottom:10px">
+          <span class="fx-collage-lime" style="font-size:10px;text-transform:uppercase">Top Gains</span>
+          <button class="info-btn" data-info="pstats" aria-label="Aide sur la rentabilité" type="button">ℹ</button>
+        </div>
+        <div id="topGains"></div>
+      </div>
+      <div class="fx-glass-red" style="padding:16px">
+        <div class="head-row" style="margin-bottom:10px">
+          <span class="fx-collage-red" style="font-size:10px;text-transform:uppercase">Top Pertes</span>
+        </div>
+        <div id="topLosses"></div>
+      </div>
+    </div>
+
+    <!-- Détail complet des opérations -->
+    <div class="fx-glass" style="padding:16px">
+      <div class="head-row" style="margin-bottom:10px">
+        <h2 class="h2">Détail complet des opérations</h2>
+        <span class="num muted" id="txCount">0 opération</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Actif</th>
+              <th>Sens</th>
+              <th class="r">Lot</th>
+              <th class="r">Résultat</th>
+              <th>Statut</th>
+              <th>Heure</th>
+            </tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARAMÈTRES ===== -->
+  <section id="view-cfg" class="section" hidden>
+    <div class="head-row">
+      <div>
+        <h1 class="h1" style="font-size:22px">Paramètres &amp; gestion du risque</h1>
+        <div class="muted">Ajustez mise &amp; cible via Planning dans Marché.</div>
+      </div>
+      <div class="seg">
+        <button type="button" id="cfgTabStrat" class="active">Stratégie</button>
+        <button type="button" id="cfgTabEngines">Moteurs (9)</button>
+      </div>
+    </div>
+
+    <div id="cfgStratPane" class="section">
+      <div class="fx-glass" style="padding:16px">
+        <div class="head-row" style="margin-bottom:12px">
+          <h2 class="h2">Stratégie de mise</h2>
+          <button class="info-btn" data-info="mg" aria-label="Aide sur la martingale" type="button">ℹ</button>
+        </div>
+        <div class="chip-row" id="mgChips">
+          <button class="chip" data-mg="x2" type="button">×2 simple</button>
+          <button class="chip" data-mg="classic" type="button">Classique</button>
+          <button class="chip" data-mg="exact" type="button">Objectif exact</button>
+        </div>
+        <p class="muted" id="mgDesc" style="margin:12px 0 0"></p>
+        <p class="num lime" style="margin:8px 0 0;font-weight:800" id="mgPreview"></p>
+      </div>
+
+      <div class="fx-glass" style="padding:16px">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer">
+          <span><b>Notifications de signaux Telegram</b><br><span class="muted">Recevoir un message lorsqu'un signal est confirmé.</span></span>
+          <input id="alToggle" type="checkbox">
+        </label>
+      </div>
+
+      <!-- Partenaires officiels dans Paramètres -->
+      <div class="fx-glass" style="padding:16px">
+        <div class="head-row" style="margin-bottom:12px">
+          <h2 class="h2">mOz</h2>
+          <a id="acctPoRefLink" href="https://u3.shortink.io/register?utm_campaign=873648&utm_source=affiliate&utm_medium=sr&a=SvDENKgyK8gU3U&al=1811306&ac=myzimindoza&cid=991602&code=MYZIMIND" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">S'inscrire sur Pocket Option</a>
+        </div>
+        <div class="partner-grid" id="partnersList"></div>
+      </div>
+
+      <div class="fx-glass" style="padding:16px">
+        <h2 class="h2" style="margin-bottom:8px">FAQ</h2>
+        <details style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Où trouver mon SSID ?</summary><p class="muted" style="margin:6px 0 0">C'est le message qui commence par 42["auth" dans la connexion WebSocket de Pocket Option, une fois connecté à ton compte.</p></details>
+        <details style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Pourquoi mon accès est en attente ?</summary><p class="muted" style="margin:6px 0 0">Chaque nouvelle inscription est validée à la main par l'administrateur.</p></details>
+        <details style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">Ma session a expiré, que faire ?</summary><p class="muted" style="margin:6px 0 0">Ouvre Portefeuille, déconnecte, puis colle un nouveau SSID.</p></details>
+        <details style="padding:10px 0"><summary style="cursor:pointer;font-weight:700">Le robot garantit-il un gain ?</summary><p class="muted" style="margin:6px 0 0">Non. Les signaux sont indicatifs. La martingale augmente la mise après une perte : teste en démo et ne mise que ce que tu peux perdre.</p></details>
+      </div>
+    </div>
+
+    <div id="cfgEnginesPane" class="section" hidden>
+      <div class="fx-glass" style="padding:16px">
+        <h2 class="h2" style="margin-bottom:12px">Moteurs analytiques actifs (9)</h2>
+        <div class="grid-2" id="cfgAnalyses"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTEFEUILLE ===== -->
+  <section id="view-acct" class="section" hidden>
+    <div style="max-width:660px;display:flex;flex-direction:column;gap:16px">
+      <div class="head-row">
+        <h1 class="h1" style="font-size:22px">Portefeuille Pocket Option</h1>
+        <button class="btn btn-ghost btn-sm" data-nav="home" type="button">Retour</button>
+      </div>
+      <p class="muted" id="acctStatus"></p>
+
+      <div class="grid-2">
+        <div class="fx-glass-lime" style="padding:16px"><span class="kicker">Solde Démo</span><div class="kpi-val num" id="acctDemo">–</div></div>
+        <div class="fx-glass" style="padding:16px"><span class="kicker">Solde Réel</span><div class="kpi-val num" id="acctReal">–</div></div>
+      </div>
+
+      <div class="fx-glass" id="connForm" style="padding:16px">
+        <span class="kicker" style="margin-bottom:8px">Session WebSocket chiffrée 42["auth",...]</span>
+        <textarea id="poSsid" rows="4" spellcheck="false" placeholder='42["auth",{"session":"...","isDemo":1,"uid":123,"platform":2}]' style="font-family:var(--font-mono);font-size:11px"></textarea>
+        <label style="display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;cursor:pointer">
+          <input id="poConsent" type="checkbox">
+          <span class="muted">J'autorise le stockage chiffré de ma session Pocket Option pour l'exécution automatique.</span>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-block" id="btnConnect" type="button">Connecter le portefeuille</button>
+      <div id="authLogoutWrap" hidden>
+        <button class="btn btn-danger-soft btn-sm" id="btnLogout" type="button">Se déconnecter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADMIN ===== -->
+  <section id="view-admin" class="section" hidden>
+    <h1 class="h1" style="font-size:22px">Administration</h1>
+    <div class="fx-glass" style="padding:16px"><h2 class="h2" style="margin-bottom:8px">Inscriptions en attente</h2><div id="admPending"></div></div>
+    <div class="fx-glass" style="padding:16px"><h2 class="h2" style="margin-bottom:8px">Utilisateurs</h2><div id="admUsers"></div></div>
+  </section>
+</main>
+
+<!-- Fixed Bottom Navigation Bar -->
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <div class="bottom-nav-in" id="bottomNavIn">
+    <button data-nav="home" id="navHome" type="button" class="active">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button data-nav="trading" id="navTrading" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+      <span>Marché</span>
+    </button>
+    <button data-nav="tx" id="navTx" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+      <span>Opérations</span>
+    </button>
+    <button data-nav="cfg" id="navCfg" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Paramètres</span>
+    </button>
+    <button data-nav="admin" class="adminLink" hidden type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Admin</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Petite Boîte de Dialogue Planning (Mise & Gain à atteindre) -->
+<div class="modal-bg" id="planningBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="planningTitle" style="max-width:400px">
+    <div class="modal-head">
+      <h3 id="planningTitle">Planning de séance</h3>
+      <button class="btn btn-ghost btn-sm" id="planningClose" aria-label="Fermer" type="button">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <span class="kicker" style="margin-bottom:8px">Mise de départ (USD)</span>
+        <div class="chip-row" id="baseChips"></div>
+      </div>
+      <div>
+        <span class="kicker" style="margin-bottom:8px">Gain à atteindre (USD)</span>
+        <div class="chip-row" id="goalChips"></div>
+      </div>
+      <div class="muted num" id="trParamLine"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modale info / confirmation / FAQ / CGU -->
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Information</h3>
+      <button class="btn btn-ghost btn-sm" id="modalClose" aria-label="Fermer" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+const $ = id => document.getElementById(id);
+const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const f2 = x => (Math.round((+x || 0) * 100) / 100).toFixed(2);
+const money = x => (x > 0 ? '+' : x < 0 ? '-' : '') + '$' + f2(Math.abs(+x || 0));
+const dirLabel = d => d === 'call' || d === 'up' ? 'BUY / CALL' : 'SELL / PUT';
+
+/* Brand & Vector Asset Logos */
+let slothN = 0;
+function brandLogoSvg(size) {
+  const art = "<defs><radialGradient id=\"h@\" cx=\".36\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#F4FFC4\"/><stop offset=\".55\" stop-color=\"#C6F432\"/><stop offset=\"1\" stop-color=\"#4F6A0C\"/></radialGradient><radialGradient id=\"f@\" cx=\".36\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\".55\" stop-color=\"#F5F7F2\"/><stop offset=\"1\" stop-color=\"#B9C6A0\"/></radialGradient><radialGradient id=\"m@\" cx=\".36\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#4A5B22\"/><stop offset=\".55\" stop-color=\"#1F2910\"/><stop offset=\"1\" stop-color=\"#0B0B0C\"/></radialGradient><radialGradient id=\"b@\" cx=\".36\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#2A3317\"/><stop offset=\".55\" stop-color=\"#121611\"/><stop offset=\"1\" stop-color=\"#0B0B0C\"/></radialGradient><radialGradient id=\"e@\" cx=\".36\" cy=\".28\" r=\".85\"><stop offset=\"0\" stop-color=\"#46513A\"/><stop offset=\".55\" stop-color=\"#0B0B0C\"/><stop offset=\"1\" stop-color=\"#000000\"/></radialGradient></defs><path d=\"M24 2.5L42.5 13.2V34.8L24 45.5L5.5 34.8V13.2Z\" transform=\"translate(0 1.8)\" fill=\"#34470A\"/><path d=\"M24 2.5L42.5 13.2V34.8L24 45.5L5.5 34.8V13.2Z\" fill=\"url(#b@)\" stroke=\"url(#h@)\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><g class=\"sl-float\"><ellipse cx=\"24\" cy=\"39\" rx=\"10\" ry=\"1.6\" fill=\"#000\" opacity=\".55\"/><ellipse cx=\"24\" cy=\"25\" rx=\"13\" ry=\"11.8\" fill=\"url(#h@)\"/><path d=\"M21 13.6Q23 10.8 24.5 13.4Q26 11.4 27 14\" fill=\"url(#h@)\"/><ellipse cx=\"24\" cy=\"26.2\" rx=\"10.6\" ry=\"8.8\" fill=\"url(#f@)\"/><path d=\"M22 22.4C20 21.4 17 22.6 14.2 27.2C14.6 29.6 18 29.4 20.2 27.6C22 26 23 23.6 22 22.4Z\" fill=\"url(#m@)\"/><path d=\"M26 22.4C28 21.4 31 22.6 33.8 27.2C33.4 29.6 30 29.4 27.8 27.6C26 26 25 23.6 26 22.4Z\" fill=\"url(#m@)\"/><g class=\"sl-eyes\"><circle cx=\"19.6\" cy=\"25\" r=\"1.9\" fill=\"url(#e@)\" stroke=\"#C6F432\" stroke-width=\".4\"/><circle cx=\"28.4\" cy=\"25\" r=\"1.9\" fill=\"url(#e@)\" stroke=\"#C6F432\" stroke-width=\".4\"/><circle cx=\"20.2\" cy=\"24.4\" r=\".6\" fill=\"#fff\"/><circle cx=\"29\" cy=\"24.4\" r=\".6\" fill=\"#fff\"/></g><ellipse cx=\"24\" cy=\"28.4\" rx=\"2.5\" ry=\"1.7\" fill=\"url(#m@)\"/><ellipse cx=\"23.3\" cy=\"27.8\" rx=\".8\" ry=\".35\" fill=\"#fff\" opacity=\".5\"/><path d=\"M20.8 31.2Q24 33.8 27.2 31.2\" fill=\"none\" stroke=\"#1F2910\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path d=\"M9 17.9L39 12.4\" stroke=\"#34470A\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M9 17.3L39 11.8\" stroke=\"#C6F432\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M10 16.5L38 11.3\" stroke=\"#F4FFC4\" stroke-width=\".6\" stroke-linecap=\"round\"/><g fill=\"none\" stroke-linecap=\"round\"><path d=\"M14.5 24C11.5 22 11.5 18.5 13.5 16M33.5 24C36.5 21 36.5 16.5 34.5 12.8\" stroke=\"#4F6A0C\" stroke-width=\"4.2\"/><path d=\"M14.2 23.6C11.6 21.6 11.6 18.6 13.3 16.3M33.6 23.4C36.1 20.6 36.1 16.6 34.4 13.2\" stroke=\"#9BC21F\" stroke-width=\"2.4\"/><path d=\"M13 15.2l-.6 3M15.2 14.8l-.4 3M34 11.7l-.4 3M36.2 11.3l-.2 3\" stroke=\"#F5F7F2\" stroke-width=\"1\"/></g></g>".replace(/@/g, 's' + (++slothN));
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" style="flex:none" aria-hidden="true">' + art + '</svg>';
+}
+$('splashLogo').innerHTML = '<div class="sl-stage"><i class="sl-ring"></i><i class="sl-ring two"></i><div class="sl-3d">' + brandLogoSvg(210) + '</div></div>';
+['topBrandLogo', 'authBrandLogo', 'heroBrandLogo'].forEach(id => {
+  const el = $(id);
+  if (el) el.innerHTML = brandLogoSvg(id === 'heroBrandLogo' ? 38 : id === 'authBrandLogo' ? 36 : 28);
+});
+
+const FLAG_META = {
+  EUR: ['#003399', '#FFCC00', '€'],
+  USD: ['#3C3B6E', '#FFFFFF', '$'],
+  GBP: ['#012169', '#FFFFFF', '£'],
+  JPY: ['#FFFFFF', '#BC002D', '¥'],
+  AUD: ['#00008B', '#FFFFFF', 'A$'],
+  CAD: ['#FF0000', '#FFFFFF', 'C$'],
+  CHF: ['#D52B1E', '#FFFFFF', '+'],
+  NZD: ['#00247D', '#FFFFFF', 'NZ'],
+  TRY: ['#E30A17', '#FFFFFF', '₺'],
+  BRL: ['#009B3A', '#FEDF00', 'R$'],
+  CNY: ['#DE2910', '#FFDE00', '¥'],
+  RUB: ['#0039A6', '#FFFFFF', '₽'],
+  INR: ['#FF9933', '#FFFFFF', '₹'],
+  MXN: ['#006847', '#FFFFFF', 'M$'],
+  AED: ['#00732F', '#FFFFFF', 'AE'],
+  SAR: ['#006C35', '#FFFFFF', 'SR'],
+  JOD: ['#007A3D', '#FFFFFF', 'JD'],
+  OMR: ['#DB161B', '#FFFFFF', 'OM'],
+  NGN: ['#008751', '#FFFFFF', '₦'],
+  COP: ['#003893', '#FCD116', 'CO'],
+  MAD: ['#C1272D', '#FFFFFF', 'DH']
+};
+const BRAND_BADGES = {
+  bitcoin: ['#F7931A', '#fff', '₿'], ethereum: ['#627EEA', '#fff', 'Ξ'], solana: ['#9945FF', '#14F195', 'S'],
+  bnb: ['#F3BA2F', '#0B0B0C', '◆'], litecoin: ['#345D9D', '#fff', 'Ł'], ripple: ['#1E293B', '#fff', 'X'],
+  cardano: ['#0033AD', '#fff', '₳'], dogecoin: ['#C2A633', '#fff', 'Ð'], avalanche: ['#E84142', '#fff', 'A'],
+  tron: ['#EF0027', '#fff', 'T'], polkadot: ['#E6007A', '#fff', '●'], chainlink: ['#2A5ADA', '#fff', '⬡'],
+  toncoin: ['#0098EA', '#fff', '▼'], gold: ['#D4AF37', '#1A1503', 'Au'], silver: ['#94A3B8', '#0B0B0C', 'Ag'],
+  'brent oil': ['#18181B', '#C6F432', 'BR'], 'wti crude oil': ['#27272A', '#F59E0B', 'OIL'], 'natural gas': ['#0EA5E9', '#fff', 'NG'],
+  apple: ['#111827', '#fff', ''], tesla: ['#CC0000', '#fff', 'T'], microsoft: ['#111827', '#00A4EF', 'M'],
+  facebook: ['#1877F2', '#fff', 'f'], amazon: ['#232F3E', '#FF9900', 'a'], google: ['#4285F4', '#fff', 'G'],
+  netflix: ['#0B0B0C', '#E50914', 'N'], amd: ['#111827', '#ED1C24', 'AM'], intel: ['#0071C5', '#fff', 'in'],
+  cisco: ['#049FD9', '#fff', 'CS'], alibaba: ['#FF6A00', '#fff', 'B'], coinbase: ['#0052FF', '#fff', 'C'],
+  visa: ['#1A1F71', '#F7B600', 'V'], 'johnson & johnson': ['#D51900', '#fff', 'JJ'], boeing: ['#0039A6', '#fff', 'BA'],
+  "mcdonald's": ['#DA291C', '#FFC72C', 'M'], pfizer: ['#0093D0', '#fff', 'Pf'], 'american express': ['#016FD0', '#fff', 'AX'],
+  citigroup: ['#003B70', '#fff', 'C']
+};
+
+function assetLogoHtml(pairName, size) {
+  const s = size || 26;
+  const clean = String(pairName || '').replace(/\s*OTC\s*/ig, '').trim();
+  if (clean.includes('/')) {
+    const parts = clean.split('/');
+    const f1 = FLAG_META[(parts[0] || '').trim().toUpperCase()] || ['#1F2937', '#C6F432', parts[0] || '?'];
+    const f2 = FLAG_META[(parts[1] || '').trim().toUpperCase()] || ['#1F2937', '#FFFFFF', parts[1] || '?'];
+    const fs = Math.round(s * 0.78);
+    return '<span style="position:relative;display:inline-flex;align-items:center;flex:none;width:' + Math.round(s * 1.25) + 'px;height:' + fs + 'px" aria-hidden="true">' +
+      '<span style="width:' + fs + 'px;height:' + fs + 'px;border-radius:999px;background:' + f1[0] + ';color:' + f1[1] + ';display:inline-flex;align-items:center;justify-content:center;font:800 ' + Math.round(fs * 0.48) + 'px/1 var(--font-sans);box-shadow:0 0 0 1px rgba(255,255,255,.2)">' + esc(f1[2]) + '</span>' +
+      '<span style="position:absolute;left:' + Math.round(s * 0.45) + 'px;top:0;width:' + fs + 'px;height:' + fs + 'px;border-radius:999px;background:' + f2[0] + ';color:' + f2[1] + ';display:inline-flex;align-items:center;justify-content:center;font:800 ' + Math.round(fs * 0.48) + 'px/1 var(--font-sans);box-shadow:0 0 0 1.5px #0B0B0C">' + esc(f2[2]) + '</span>' +
+      '</span>';
+  }
+  const b = BRAND_BADGES[clean.toLowerCase()] || ['#1F2937', '#C6F432', clean.slice(0, 2).toUpperCase()];
+  return '<span style="width:' + s + 'px;height:' + s + 'px;border-radius:999px;background:' + b[0] + ';color:' + b[1] + ';display:inline-flex;align-items:center;justify-content:center;flex:none;font:800 ' + Math.round(s * 0.42) + 'px/1 var(--font-sans);box-shadow:0 0 0 1px rgba(255,255,255,.18)" aria-hidden="true">' + esc(b[2]) + '</span>';
+}
+
+const ADAGES = [
+  'Protège d\'abord ton capital : les profits suivent la discipline.',
+  'Un objectif atteint se sécurise. La cupidité annule les meilleures séances.',
+  'Ne cours jamais après une perte : respecte ta mise de départ et ton plan.',
+  'La patience est une position stratégique à part entière.',
+  'Vous avez le contrôle : chaque trade change votre vie.',
+  'Un gain régulier bat toujours une prise de risque excessive.',
+  'Foncez sans peur et créez votre empire avec iMi BMAX.'
+];
+
+const INFO_TEXTS = {
+  home: ['À propos de l\'accueil', 'Cette vue présente la présentation animée, vos indicateurs clés (performance du jour, bilan mensuel, objectif atteint), vos courbes et vos objectifs journaliers.'],
+  goals: ['Objectifs journaliers', 'Ajoute tes cibles financières du jour en USD. Une fois la cible atteinte, sécurise tes gains et clôture la séance.'],
+  trading: ['Marché', 'Tous les actifs disponibles restent visibles en permanence, séparés en 80 % et plus / moins de 80 %. Appuyez sur un actif ou un signal pour accéder directement à la session.'],
+  signals: ['Signaux analytiques', 'Les signaux sont strictement indicatifs. Toucher un signal lance directement le trading.'],
+  terminal: ['Session de négociation', 'Choisissez le Sens du marché puis appuyez sur Négocier. Pendant la séance, utilisez Suspendre ou Encaisser à tout moment.'],
+  pstats: ['Rentabilité par actif', 'Classement issu de state.pstats séparant les actifs les plus rentables (Top Gains) et les plus déficitaires (Top Pertes), avec V, D et taux de réussite.'],
+  mg: ['Stratégies de mise', '×2 simple : double après chaque perte. Classique : couvre mise de départ + pertes ÷ rendement. Objectif exact : calibre le lot pour atteindre uniquement la cible fixée dans Planning.']
+};
+
+const SIG_DEFS = [
+  ['trend', 'Alignement multi-UT', 'Alignement EMA / MACD / RSI sur plusieurs unités de temps.'],
+  ['sr', 'Plancher / Plafond', 'Version souple : 1 contact antérieur + test actuel avec rebond ou mèche ≥ 25 %.'],
+  ['wm', 'Double Creux / Sommet', 'Repère les figures W (achat) et M (vente) vers la ligne de cou.'],
+  ['pb', 'Pullback EMA', 'Repli sur EMA 9 dans une direction établie EMA 9 / EMA 21.'],
+  ['sq', 'Squeeze Cassure', 'Compression Bollinger suivie d\'une cassure franche.'],
+  ['pa', 'Pin Bar / Avalement', 'Rejet par longue mèche ou bougie d\'avalement.'],
+  ['zz', 'Zigzag', 'Allers-retours réguliers entre bas et haut de zone.'],
+  ['rb', 'Rebond BB + RSI', 'Sortie extrême des bandes de Bollinger dans un marché calme.'],
+  ['imp', 'Impulsion', '3 bougies consécutives dans le même sens cassant les extrêmes récents.']
+];
+
+const PARTNERS = [
+  { name: 'mOz', tag: 'Tech', desc: 'Infrastructure technique iMi BMAX & conception de l’écosystème.', color: '#C6F432' }
+];
+
+const BASES = [1, 1.5, 2, 5, 10];
+const GOALS = [3, 5, 8, 10, 20];
+
+let S = null;
+let view = 'home';
+let marketSub = 'assets';
+let marketSessionOpen = false;
+let payoutBand = 'high';
+let dirChosen = false;
+let cfgTab = 'strategy';
+let txMode = 'demo';
+let pairGrp = 'all';
+let sigFilter = 'all';
+let sigData = {};
+let histData = null;
+let adageIdx = 0;
+
+/* Hero 3-slide silent progression + $10 -> $1000 compounding preview */
+let slideIdx = 0;
+let slideProgress = 0;
+const COMPOUND_DAYS = (() => {
+  const arr = [];
+  let cur = 10; let d = 1;
+  while (cur < 1000 && d <= 25) {
+    const start = Math.round(cur * 100) / 100;
+    const end = Math.min(1000, Math.round(cur * 1.25 * 100) / 100);
+    arr.push({ d, start, gain: Math.round((end - start) * 100) / 100, end });
+    cur = end; d++;
+  }
+  return arr;
+})();
+let simIdx = 0;
+
+function showSlide(idx) {
+  slideIdx = ((idx % 3) + 3) % 3;
+  slideProgress = 0;
+  [0, 1, 2].forEach(i => {
+    const el = $('heroSlide' + i);
+    if (el) el.hidden = (i !== slideIdx);
+    const bar = $('sbar' + i);
+    if (bar) bar.style.width = i < slideIdx ? '100%' : '0%';
+  });
+}
+function renderSimStep() {
+  const s = COMPOUND_DAYS[simIdx] || COMPOUND_DAYS[0];
+  if ($('simDayLbl')) $('simDayLbl').textContent = 'Jour ' + s.d + ' / ' + COMPOUND_DAYS.length;
+  if ($('simGainLbl')) $('simGainLbl').textContent = '+$' + f2(s.gain);
+  if ($('simEndVal')) $('simEndVal').textContent = '$' + Math.round(s.end);
+  if ($('simRangeLbl')) $('simRangeLbl').textContent = '$' + f2(s.start) + ' → $' + f2(s.end);
+  const chips = $('simStepChips');
+  if (chips) {
+    const slice = COMPOUND_DAYS.slice(Math.max(0, simIdx - 2), Math.max(5, simIdx + 3));
+    chips.innerHTML = slice.map(x => '<button type="button" class="chip' + (x.d === s.d ? ' active' : '') + '" data-simd="' + (x.d - 1) + '" style="padding:6px 10px;font-size:11px">J' + x.d + ' · $' + Math.round(x.end) + '</button>').join('');
+    chips.querySelectorAll('[data-simd]').forEach(b => b.onclick = () => { simIdx = +b.dataset.simd; renderSimStep(); });
+  }
+}
+document.querySelectorAll('[data-slide]').forEach(b => b.onclick = () => showSlide(+b.dataset.slide));
+if ($('btnNextSlide')) $('btnNextSlide').onclick = () => showSlide(1);
+if ($('btnSlideMarket')) $('btnSlideMarket').onclick = () => showView('trading');
+setInterval(() => {
+  return; // diaporama retire
+  slideProgress += 2;
+  if (slideProgress >= 100) showSlide(slideIdx + 1);
+  const bar = $('sbar' + slideIdx);
+  if (bar) bar.style.width = Math.min(100, slideProgress) + '%';
+  if (slideIdx === 1 && slideProgress % 20 === 0) {
+    simIdx = (simIdx + 1) % COMPOUND_DAYS.length;
+    renderSimStep();
+  }
+}, 130);
+renderSimStep();
+
+/* Modals */
+function openModal(title, html, actions) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = html;
+  const actEl = $('modalActions');
+  actEl.innerHTML = '';
+  (actions || [{ label: 'Fermer', cls: 'btn btn-primary', fn: closeModal }]).forEach(a => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = a.cls || 'btn btn-ghost';
+    b.textContent = a.label;
+    b.onclick = a.fn;
+    actEl.appendChild(b);
+  });
+  $('modalBg').hidden = false;
+}
+function closeModal() { $('modalBg').hidden = true; }
+function askConfirm(title, message, onYes) {
+  openModal(title, '<p style="margin:0">' + esc(message) + '</p>', [
+    { label: 'Annuler', cls: 'btn btn-ghost', fn: closeModal },
+    { label: 'Confirmer', cls: 'btn btn-danger', fn: () => { closeModal(); onYes(); } }
+  ]);
+}
+$('modalClose').onclick = closeModal;
+$('modalBg').onclick = e => { if (e.target === $('modalBg')) closeModal(); };
+$('planningClose').onclick = () => { $('planningBg').hidden = true; };
+$('planningBg').onclick = e => { if (e.target === $('planningBg')) $('planningBg').hidden = true; };
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); $('planningBg').hidden = true; }
+});
+
+function showErr(msg) { $('err').textContent = msg || ''; }
+
+let authToken = '';
+try { authToken = sessionStorage.getItem('imi_tok') || ''; } catch (_) {}
+const inTg = !!(tg && tg.initData);
+function saveToken(t) { authToken = t; try { sessionStorage.setItem('imi_tok', t); } catch (_) {} $('authLogoutWrap').hidden = !t; }
+function showAuth(show) { const el = $('authScr'); if (el) el.hidden = !show; }
+
+async function api(path, method = 'GET', body) {
+  const headers = { 'X-Init-Data': (tg && tg.initData) || '' };
+  if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+  const opts = { method, headers };
+  if (body !== undefined) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  try {
+    const r = await fetch(path, opts);
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && !(tg && tg.initData)) { saveToken(''); showAuth(true); return null; }
+    if (!r.ok) { showErr(j.error || ('Erreur ' + r.status)); return null; }
+    showErr('');
+    return j;
+  } catch (_) { showErr('Serveur momentanément indisponible.'); return null; }
+}
+
+async function refresh() {
+  if (!(tg && tg.initData) && !authToken) { showAuth(true); return; }
+  const j = await api('/api/state');
+  if (j) { S = j; render(); }
+}
+
+async function act(path, body) {
+  const j = await api(path, 'POST', body || {});
+  if (j && j.bal !== undefined) { S = j; render(); }
+  else if (j) await refresh();
+  return j;
+}
+
+function showView(v) {
+  view = v;
+  ['home', 'trading', 'tx', 'cfg', 'acct', 'admin'].forEach(k => {
+    const el = $('view-' + k);
+    if (el) el.hidden = (k !== v);
+    const nb = document.querySelector('.bottom-nav [data-nav="' + k + '"]');
+    if (nb) nb.classList.toggle('active', k === v);
+  });
+  if (v === 'trading') {
+    if (!(S && S.running)) marketSessionOpen = false;
+    renderTrading();
+    loadSignals();
+  }
+  if (v === 'tx') loadTx();
+  if (v === 'cfg') renderCfg();
+  if (v === 'admin') loadAdmin();
+  if (v === 'acct') renderAcct();
+}
+
+function getGoals() {
+  try { const a = JSON.parse(localStorage.getItem('imi_goals') || '[]'); return Array.isArray(a) ? a.filter(n => n > 0) : []; } catch (_) { return []; }
+}
+function setGoals(arr) { localStorage.setItem('imi_goals', JSON.stringify(arr.filter(n => n > 0))); renderHome(); }
+
+function renderAdages() {
+  $('homeAdage').textContent = '« ' + ADAGES[adageIdx % ADAGES.length] + ' »';
+  const dots = $('homeDots');
+  dots.innerHTML = ADAGES.map((_, i) => '<button type="button" class="' + (i === adageIdx % ADAGES.length ? 'active' : '') + '" aria-label="Adage ' + (i + 1) + '"></button>').join('');
+  dots.querySelectorAll('button').forEach((b, i) => b.onclick = () => { adageIdx = i; renderAdages(); });
+  const items = ADAGES.map(a => '<span><b>iMi BMAX</b>' + esc(a) + '</span>').join('');
+  $('sigMarquee').innerHTML = items + items;
+}
+if (false) setInterval(() => {
+  adageIdx = (adageIdx + 1) % ADAGES.length;
+  const el = $('homeAdage');
+  if (el) { el.textContent = '« ' + ADAGES[adageIdx] + ' »'; document.querySelectorAll('#homeDots button').forEach((b, i) => b.classList.toggle('active', i === adageIdx)); }
+}, 5200);
+
+function renderHomeCharts(mode, dayNet) {
+  const days = (S.hist && Array.isArray(S.hist[mode])) ? S.hist[mode].slice() : [dayNet];
+  const bals = days.length ? days.map(Number) : [0];
+  const drawMiniCurve = (elId, pts, color) => {
+    const arr = pts.length >= 2 ? pts : [0, pts[0] || 0];
+    const lo = elId === 'homeWeekSvg' ? Math.min(...arr) : Math.min(0, ...arr), hi = Math.max(0.5, ...arr), rng = (hi - lo) || 1;
+    const X = i => 14 + (292 * i) / (arr.length - 1);
+    const Y = v => 20 + 130 * (1 - (v - lo) / rng);
+    const ln = arr.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+    const zY = Y(Math.max(lo, 0)).toFixed(1);
+    $(elId).innerHTML =
+      '<defs><linearGradient id="g' + elId + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity=".35"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<line x1="14" x2="306" y1="' + zY + '" y2="' + zY + '" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 4"/>' +
+      '<path d="' + ln + ' L306 ' + zY + ' L14 ' + zY + ' Z" fill="url(#g' + elId + ')"/>' +
+      '<path d="' + ln + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + X(arr.length - 1).toFixed(1) + '" cy="' + Y(arr[arr.length - 1]).toFixed(1) + '" r="4.5" fill="' + color + '"/>';
+  };
+  drawMiniCurve('homeWeekSvg', bals, bals[bals.length - 1] >= bals[0] ? '#C6F432' : '#EF4444');
+
+  const rt = (S.recent_trades && S.recent_trades[mode]) ? S.recent_trades[mode].slice().reverse() : [];
+  let acc = 0; const dayPts = [0];
+  rt.slice(-16).forEach(t => { acc += (+t.pnl || 0); dayPts.push(Math.round(acc * 100) / 100); });
+  if (dayPts.length === 1) dayPts.push(dayNet);
+  drawMiniCurve('homeDaySvg', dayPts, dayPts[dayPts.length - 1] >= 0 ? '#10B981' : '#EF4444');
+}
+
+function renderHome() {
+  if (!S) return;
+  const mode = S.mode || 'demo';
+  const day = (S.today && S.today[mode]) || { net: 0, wins: 0, losses: 0, trades: 0 };
+  const month = (S.month && S.month[mode]) || { net: 0, wins: 0, losses: 0 };
+  const goals = getGoals();
+  const target = goals.length ? Math.max(...goals) : (+S.goal || 5);
+  const pct = target > 0 ? Math.max(0, Math.min(100, Math.round((day.net / target) * 100))) : 0;
+
+  if (Array.isArray(S.pairs) && $('heroPairCount')) {
+    $('heroPairCount').textContent = S.pairs.filter(p => p.n !== 'AUD/CAD OTC').length;
+  }
+
+  $('kpiDay').textContent = money(day.net);
+  $('kpiDay').className = 'kpi-val num ' + (day.net > 0 ? 'pos' : day.net < 0 ? 'neg' : '');
+  $('kpiDaySub').textContent = (day.trades || 0) + ' opération(s) · ' + (day.wins || 0) + ' V / ' + (day.losses || 0) + ' D';
+
+  $('kpiMonth').textContent = money(month.net);
+  $('kpiMonth').className = 'kpi-val num ' + (month.net > 0 ? 'pos' : month.net < 0 ? 'neg' : '');
+  $('kpiMonthSub').textContent = (month.wins || 0) + ' V / ' + (month.losses || 0) + ' D ce mois';
+
+  $('kpiGoal').textContent = pct + ' %';
+  $('kpiGoalSub').textContent = 'Cible $' + f2(target);
+
+  renderHomeCharts(mode, day.net);
+
+  $('goalsList').innerHTML = goals.length ? goals.map((g, i) => {
+    const gp = Math.max(0, Math.min(100, Math.round((day.net / g) * 100)));
+    return '<div class="goal-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Objectif $' + f2(g) + '</b><div style="display:flex;align-items:center;gap:8px"><span class="num muted">' + gp + ' %</span><button type="button" class="btn btn-sm btn-ghost" data-delg="' + i + '">Retirer</button></div></div><div class="progress"><i style="width:' + gp + '%"></i></div></div>';
+  }).join('') : '<p class="muted" style="margin:0">Aucun objectif défini pour cette journée.</p>';
+  $('goalsList').querySelectorAll('[data-delg]').forEach(b => b.onclick = () => {
+    const arr = getGoals(); arr.splice(+b.dataset.delg, 1); setGoals(arr);
+  });
+}
+
+function renderPairs() {
+  if (!S || !Array.isArray(S.pairs)) return;
+  const q = ($('pairSearch').value || '').trim().toLowerCase();
+  const list = S.pairs.map((p, i) => ({ p, i }))
+    .filter(x => x.p.n !== 'AUD/CAD OTC' && x.p.sdk.toLowerCase() !== 'audcad_otc')
+    .filter(x => pairGrp === 'all' || x.p.g === pairGrp)
+    .filter(x => !q || x.p.n.toLowerCase().includes(q) || x.p.sdk.toLowerCase().includes(q));
+
+  const high = list.filter(x => (x.p.pay || 0) >= 80).sort((a, b) => (b.p.pay - a.p.pay) || a.p.n.localeCompare(b.p.n));
+  const low = list.filter(x => (x.p.pay || 0) < 80).sort((a, b) => (b.p.pay - a.p.pay) || a.p.n.localeCompare(b.p.n));
+
+  $('countHigh').textContent = high.length;
+  $('countLow').textContent = low.length;
+
+  const cardHtml = x => {
+    const sel = x.i === S.p ? ' fx-glass-lime' : ' fx-glass';
+    return '<button type="button" class="pair-card' + sel + '" data-pi="' + x.i + '">' +
+      '<div class="pair-left">' + assetLogoHtml(x.p.n, 28) +
+      '<div style="min-width:0"><div class="pair-name">' + esc(x.p.n) + '</div><div class="kicker" style="margin-top:2px">' + esc(x.p.g === 'dev' ? 'Forex' : x.p.g === 'cry' ? 'Crypto / Mat.' : 'Action') + '</div></div></div>' +
+      '<span class="pair-pay ' + (x.p.pay >= 80 ? 'high' : 'low') + '">' + x.p.pay + ' %</span></button>';
+  };
+
+  $('pairsHigh').innerHTML = high.length ? high.map(cardHtml).join('') : '<p class="muted">Aucun actif ≥ 80 % pour ce filtre.</p>';
+  $('pairsLow').innerHTML = low.length ? low.map(cardHtml).join('') : '<p class="muted">Aucun actif &lt; 80 % pour ce filtre.</p>';
+  $('pairsHigh').hidden = (payoutBand !== 'high');
+  $('pairsLow').hidden = (payoutBand !== 'low');
+
+  document.querySelectorAll('[data-pi]').forEach(b => b.onclick = async () => {
+    await act('/api/config', { pair: +b.dataset.pi });
+    dirChosen = false;
+    marketSessionOpen = true;
+    renderTrading();
+  });
+}
+
+let sigTf = 0;
+document.querySelectorAll('#sigTfSeg [data-tf]').forEach(x => x.onclick = () => {
+  sigTf = +x.dataset.tf;
+  document.querySelectorAll('#sigTfSeg button').forEach(y => y.classList.toggle('active', y === x));
+  sigData = {}; renderSignals(); loadSignals();
+});
+
+let chart = { c: [], name: '', tf: 5 }, levels = null;
+async function launch() {
+  if (S) { S.trades = []; S.placed = 0; S.net = 0; S.end_reason = ''; }
+  levels = null;
+  renderTerminal();
+  const j = await act('/api/start');
+  if (j) { dirChosen = false; renderTerminal(); }
+}
+async function loadChart() {
+  const j = await api('/api/candles?tf=' + (sigTf || 5));
+  if (!j) return;
+  if (j.name !== chart.name || j.tf !== chart.tf) levels = null;
+  chart = j;
+  drawChart();
+}
+setInterval(() => { if (!document.hidden && view === 'trading' && marketSessionOpen) loadChart(); }, 1500);
+
+function drawChart() {
+  const svg = $('termSvg'), c = chart.c || [];
+  const txt = (x, y, t, col, anchor) => '<text x="' + x + '" y="' + y + '" fill="' + col + '" font-size="15" font-weight="700" text-anchor="' + (anchor || 'start') + '">' + t + '</text>';
+  if (c.length < 3 || chart.name !== (S && S.active_pair)) { svg.innerHTML = txt(320, 170, 'Chargement des bougies…', '#9AA0A6', 'middle'); return; }
+  const call = ((S.running && S.active_dir) || S.dir) !== 'put';
+  const last = c[c.length - 1][3];
+  const avg = c.reduce((a, k) => a + k[1] - k[2], 0) / c.length || last * 1e-5;
+  if (!levels || !S.running || levels.call !== call) {
+    const recent = c.slice(-10);
+    const sl = call ? Math.min(...recent.map(k => k[2])) - avg * 0.3 : Math.max(...recent.map(k => k[1])) + avg * 0.3;
+    const risk = Math.max(Math.abs(last - sl), avg);
+    levels = { call, entry: last, sl: call ? last - risk : last + risk, tp: call ? last + 2 * risk : last - 2 * risk };
+  }
+  const L = levels;
+  const lo = Math.min(...c.map(k => k[2]), L.sl, L.tp), hi = Math.max(...c.map(k => k[1]), L.sl, L.tp);
+  const Y = p => (320 - (p - lo) / ((hi - lo) || 1) * 300).toFixed(1);
+  const step = 480 / 40, X = i => 6 + (i + 40 - c.length) * step;
+  const rect = (x, a, b, w, fill, stroke) => '<rect x="' + x + '" y="' + Math.min(Y(a), Y(b)) + '" width="' + w + '" height="' + Math.max(1, Math.abs(Y(a) - Y(b))).toFixed(1) + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '"/>';
+  let out = '';
+  // FVG : dernier vide de chaque sens pas encore comblé
+  const gaps = {};
+  for (let i = 2; i < c.length; i++) {
+    const after = c.slice(i + 1);
+    if (c[i][2] > c[i - 2][1] && !after.some(k => k[2] <= c[i - 2][1])) gaps.up = { i, a: c[i - 2][1], b: c[i][2] };
+    if (c[i][1] < c[i - 2][2] && !after.some(k => k[1] >= c[i - 2][2])) gaps.down = { i, a: c[i][1], b: c[i - 2][2] };
+  }
+  Object.values(gaps).forEach(g => { out += rect(X(g.i - 2), g.a, g.b, 486 - X(g.i - 2), 'rgba(96,165,250,.2)', '#60A5FA') + txt(X(g.i - 2) + 3, Y(g.b) - 3, 'FVG', '#60A5FA'); });
+  c.forEach((k, i) => {
+    const col = k[3] >= k[0] ? '#10B981' : '#EF4444', m = X(i) + step / 2;
+    out += '<line x1="' + m + '" x2="' + m + '" y1="' + Y(k[1]) + '" y2="' + Y(k[2]) + '" stroke="' + col + '" stroke-width="1.5"/>' + rect(X(i) + 2, k[0], k[3], step - 4, col);
+  });
+  // prise de liquidité : mèche au-delà du sommet/creux précédent puis clôture revenue
+  for (let i = c.length - 1; i >= 8; i--) {
+    const prev = c.slice(i - 8, i), ph = Math.max(...prev.map(k => k[1])), pl = Math.min(...prev.map(k => k[2]));
+    const top = c[i][1] > ph && c[i][3] < ph, bottom = c[i][2] < pl && c[i][3] > pl;
+    if (!top && !bottom) continue;
+    const lv = top ? ph : pl;
+    out += '<line x1="' + X(i - 8) + '" x2="' + (X(i) + step) + '" y1="' + Y(lv) + '" y2="' + Y(lv) + '" stroke="#FBBF24" stroke-dasharray="5 4" stroke-width="1.5"/>' +
+      txt(X(i) + step / 2, top ? Y(c[i][1]) - 4 : +Y(c[i][2]) + 15, '$ Liquidité', '#FBBF24', 'middle');
+    break;
+  }
+  // rectangle de position
+  out += rect(492, L.entry, L.tp, 142, 'rgba(16,185,129,.25)', '#10B981') + rect(492, L.entry, L.sl, 142, 'rgba(239,68,68,.25)', '#EF4444') +
+    '<line x1="6" x2="634" y1="' + Y(L.entry) + '" y2="' + Y(L.entry) + '" stroke="#F5F7F2" stroke-dasharray="3 3"/>' +
+    txt(628, +Y(L.tp) + (call ? 16 : -6), 'TP', '#10B981', 'end') + txt(628, +Y(L.sl) + (call ? -6 : 16), 'SL', '#EF4444', 'end') + txt(628, Y(L.entry) - 5, 'Entrée', '#F5F7F2', 'end');
+  svg.innerHTML = out;
+}
+
+async function loadSignals() {
+  const tf = sigTf;
+  const j = await api('/api/signals' + (tf ? '?tf=' + tf : ''));
+  if (j && tf === sigTf) { sigData = j; renderSignals(); }
+}
+
+function renderSignals() {
+  const off = new Set((S && S.sig_off) || []);
+  const cards = [];
+  $('sigFilter').hidden = !!sigTf;
+  const tfName = sigTf >= 60 ? (sigTf / 60) + ' min' : sigTf + 's';
+  $('tfNote').textContent = 'Paires payant 85 à 92 % seulement.' + (sigTf ? ' Analyse ' + tfName + ' : ' + (sigData.ready || 0) + '/' + (sigData.eligible || 0) + ' paires avec assez de données. Exécution : 5s.' : '');
+  if (sigTf) (sigData.live || []).forEach(g => cards.push({ ...g, kind: 'tf', label: 'Analyse ' + tfName }));
+  else SIG_DEFS.forEach(([k, label]) => {
+    if (off.has(k)) return;
+    if (sigFilter !== 'all' && sigFilter !== k) return;
+    const block = k === 'trend' ? sigData : (sigData[k] || {});
+    (block.live || []).forEach(g => {
+      if (g.name === 'AUD/CAD OTC' || g.i < 0) return;
+      cards.push({ ...g, kind: k, label });
+    });
+  });
+  cards.sort((a, b) => (b.s || 0) - (a.s || 0));
+  $('signalsList').innerHTML = cards.length ? cards.map(g =>
+    '<button type="button" class="signal-item ' + (g.d === 'up' ? 'fx-glass-lime' : 'fx-glass-red') + '" data-si="' + g.i + '" data-sd="' + (g.d === 'up' ? 'call' : 'put') + '">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+    '<div style="display:flex;align-items:center;gap:8px;min-width:0">' + assetLogoHtml(g.name, 26) + '<b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(g.name) + '</b></div>' +
+    '<span class="sig-badge ' + (g.d === 'up' ? 'up' : 'down') + '">' + dirLabel(g.d) + '</span></div>' +
+    '<div class="muted">' + esc(g.label) + ' · Force <b class="num lime">' + g.s + ' %</b>' + (g.since ? ' · ' + new Date(g.since * 1000).toLocaleTimeString('fr-FR') : '') + '</div>' +
+    (g.info ? '<div class="muted" style="font-size:11px">' + esc(g.info) + '</div>' : '') +
+    '</button>'
+  ).join('') : '<p class="muted" style="margin:0">Aucun signal confirmé pour ce filtre.</p>';
+
+  $('signalsList').querySelectorAll('[data-si]').forEach(b => b.onclick = async () => {
+    await act('/api/config', { pair: +b.dataset.si, dir: b.dataset.sd });
+    dirChosen = true;
+    marketSessionOpen = true;
+    renderTrading();
+    if (!(S && S.running)) await launch();
+  });
+}
+
+function renderTerminal() {
+  if (!S) return;
+  const trades = S.trades || [];
+  $('activeStrip').hidden = !S.running;
+
+  const pairName = S.active_pair || (S.pairs && S.pairs[S.p] && S.pairs[S.p].n) || '—';
+  const dir = S.active_dir || S.dir || 'call';
+
+  $('stripPair').textContent = pairName;
+  $('stripDir').textContent = dirLabel(dir);
+  $('stripDir').className = dir === 'call' ? 'dir-up' : 'dir-down';
+
+  $('termPairLogo').innerHTML = assetLogoHtml(pairName, 28);
+  $('termPair').textContent = pairName;
+  $('termModeBadge').textContent = S.mode === 'real' ? 'RÉEL' : 'DÉMO';
+  const dBadge = $('termDirBadge');
+  dBadge.textContent = dirLabel(dir);
+  dBadge.className = 'dir-badge ' + (dir === 'call' ? 'buy' : 'sell');
+  dBadge.hidden = (!S.running && !dirChosen);
+
+  const net = +S.net || 0;
+  const goal = +S.goal || 5;
+  const sBadge = $('termStatusBadge');
+  if (S.running) { sBadge.textContent = 'EN COURS'; sBadge.className = 'status-badge fx-pulse'; }
+  else if (net >= goal && trades.length > 0) { sBadge.textContent = 'TP HIT'; sBadge.className = 'status-badge tp'; }
+  else if (trades.length > 0) { sBadge.textContent = 'ENCAISSÉE'; sBadge.className = 'status-badge'; }
+  else { sBadge.textContent = 'PRÊT'; sBadge.className = 'status-badge'; }
+
+  const wins = trades.filter(t => t.st === 'win').length;
+  const losses = trades.filter(t => t.st === 'loss').length;
+  const wr = (wins + losses) > 0 ? Math.round((wins / (wins + losses)) * 100) : 0;
+
+  $('tmNet').textContent = money(net);
+  $('tmNet').className = 'val num ' + (net > 0 ? 'pos' : net < 0 ? 'neg' : '');
+  $('tmWr').textContent = (wins + losses) ? (wr + ' %') : '0%';
+  $('tmLot').textContent = '$' + f2(S.next || S.base || 1);
+
+  const buyPct = (wins + losses) ? wr : (dir === 'call' ? 60 : 40);
+  $('momText').textContent = buyPct + ' % ' + (buyPct >= 50 ? 'Acheteurs' : 'Vendeurs');
+  const filled = Math.round(buyPct / 10);
+  $('momBars').innerHTML = Array.from({ length: 10 }, (_, i) => '<i class="' + (i < filled ? (buyPct >= 50 ? 'buy' : 'sell') : '') + '"></i>').join('');
+
+  const pts = [0]; let acc = 0;
+  trades.filter(t => t.st === 'win' || t.st === 'loss' || t.st === 'draw').forEach(t => { acc += (+t.pnl || 0); pts.push(Math.round(acc * 100) / 100); });
+  if (pts.length === 1) pts.push(net);
+  const lo = Math.min(0, ...pts), hi = Math.max(goal * 1.1, ...pts, 0.5), rng = (hi - lo) || 1;
+  const X = i => 20 + (564 * i) / (pts.length - 1);
+  const Y = v => 20 + 172 * (1 - (v - lo) / rng);
+  const line = pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+  const tpY = Y(goal).toFixed(1), zY = Y(0).toFixed(1), col = net >= 0 ? '#10B981' : '#EF4444';
+  drawChart();
+
+  /* Sens du marché -> Négocier -> Suspendre / Encaisser */
+  $('dirChoiceBox').hidden = !!(S.running || dirChosen);
+  $('launchBox').hidden = !(!S.running && dirChosen);
+  $('chosenDirBadge').textContent = 'Sens : ' + dirLabel(dir);
+  $('chosenDirBadge').className = 'dir-badge ' + (dir === 'call' ? 'buy' : 'sell');
+  $('termRunActions').hidden = !S.running;
+  $('termEndActions').hidden = !(!S.running && trades.length > 0 && !dirChosen);
+}
+
+function renderPlanning() {
+  if (!S) return;
+  const renderChipRow = (id, vals, cur, fmt, key) => {
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = vals.map(v => '<button type="button" class="chip' + (v === cur ? ' active' : '') + '" data-v="' + v + '">' + fmt(v) + '</button>').join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = async () => {
+      await act('/api/config', { [key]: +b.dataset.v });
+      renderPlanning();
+      if (key === 'goal') $('planningBg').hidden = true;
+    });
+  };
+  renderChipRow('baseChips', BASES, S.base, v => '$' + v, 'base');
+  renderChipRow('goalChips', GOALS, S.goal, v => '+$' + v, 'goal');
+  if ($('trParamLine')) $('trParamLine').textContent = 'Plan actuel : Mise $' + f2(S.base) + ' · Cible +$' + f2(S.goal);
+}
+
+function renderTrading() {
+  if (!S) return;
+  const p = (S.pairs && S.pairs[S.p]) || { n: '—', pay: 0 };
+  $('tradeSelSummary').textContent = p.n + ' (' + p.pay + ' %) · ' + dirLabel(S.dir);
+  $('tradeLimitLine').textContent = S.err || S.end_reason || '';
+
+  $('marketAssetsPane').hidden = (marketSessionOpen || marketSub !== 'assets');
+  $('marketSignalsPane').hidden = (marketSessionOpen || marketSub !== 'signals');
+  $('marketSessionPane').hidden = !marketSessionOpen;
+  $('tabAssets').classList.toggle('active', marketSub === 'assets');
+  $('tabSignals').classList.toggle('active', marketSub === 'signals');
+
+  renderPlanning();
+  renderTerminal();
+  renderPairs();
+  renderSignals();
+}
+
+function renderGoalPie(achieved, target) {
+  const svg = $('txGoalPieSvg');
+  const leg = $('txGoalLegend');
+  if (!svg || !leg) return;
+  const safeT = Math.max(1, target);
+  const done = Math.max(0, Math.min(safeT, achieved));
+  const pct = Math.round((done / safeT) * 100);
+  const rem = Math.max(0, Math.round((safeT - done) * 100) / 100);
+  const hit = achieved >= safeT;
+  const r = 64, c = 2 * Math.PI * r;
+  svg.innerHTML =
+    '<defs><linearGradient id="txPieGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + (hit ? '#10B981' : '#C6F432') + '"/><stop offset="100%" stop-color="' + (hit ? '#C6F432' : '#10B981') + '"/></linearGradient></defs>' +
+    '<g class="fx-orbit"><circle cx="90" cy="90" r="84" fill="none" stroke="rgba(198,244,50,0.18)" stroke-width="1.2" stroke-dasharray="6 10"/><circle cx="90" cy="6" r="3.2" fill="' + (hit ? '#10B981' : '#C6F432') + '"/></g>' +
+    '<circle cx="90" cy="90" r="' + r + '" fill="rgba(255,255,255,0.03)" stroke="rgba(239,68,68,0.28)" stroke-width="22"/>' +
+    '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="url(#txPieGrad)" stroke-width="22" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - pct / 100)).toFixed(1) + '" transform="rotate(-90 90 90)"/>' +
+    '<text x="90" y="79" text-anchor="middle" fill="#F5F7F2" font-size="28" font-weight="800" font-family="JetBrains Mono,monospace">' + pct + '%</text>' +
+    '<text x="90" y="99" text-anchor="middle" fill="' + (hit ? '#10B981' : '#C6F432') + '" font-size="11.5" font-weight="700" font-family="JetBrains Mono,monospace">$' + Math.round(safeT) + ' / j</text>' +
+    '<text x="90" y="116" text-anchor="middle" fill="#A1A7B3" font-size="7.5" font-weight="700" letter-spacing="0.8">OBJECTIF DU JOUR</text>';
+  leg.innerHTML = '<span class="lime">● Réalisé ' + money(done) + '</span><span class="neg">● Reste $' + f2(rem) + '</span>';
+}
+
+async function loadTx() {
+  const j = await api('/api/history?mode=' + txMode);
+  if (j) histData = j[txMode];
+  renderTx();
+}
+
+function renderTx() {
+  if (!S) return;
+  $('txModeDemo').classList.toggle('active', txMode === 'demo');
+  $('txModeReal').classList.toggle('active', txMode === 'real');
+  const h = histData;
+  const day = (h && h.days && h.days[0]) || (S.today && S.today[txMode]) || { net: 0, trades: 0 };
+  const month = (h && h.month) || (S.month && S.month[txMode]) || { net: 0, wins: 0, losses: 0 };
+  const week = (h && h.days) ? h.days.reduce((a, d) => ({ n: a.n + (+d.net || 0), t: a.t + (+d.trades || 0) }), { n: 0, t: 0 }) : { n: day.net, t: day.trades };
+
+  const goals = getGoals();
+  const target = goals.length ? Math.max(...goals) : (+S.goal || 5);
+  renderGoalPie(+day.net || 0, target);
+
+  $('txToday').textContent = money(day.net);
+  $('txToday').className = 'kpi-val num ' + (day.net > 0 ? 'pos' : day.net < 0 ? 'neg' : '');
+  $('txTodaySub').textContent = (day.trades || 0) + ' opération(s)';
+  $('txWeek').textContent = money(week.n);
+  $('txWeek').className = 'kpi-val num ' + (week.n > 0 ? 'pos' : week.n < 0 ? 'neg' : '');
+  $('txWeekSub').textContent = week.t + ' opération(s)';
+  $('txMonth').textContent = money(month.net);
+  $('txMonth').className = 'kpi-val num ' + (month.net > 0 ? 'pos' : month.net < 0 ? 'neg' : '');
+  $('txMonthSub').textContent = month.wins + ' V / ' + month.losses + ' D';
+
+  const ps = (h && h.pstats) || (S.pstats && S.pstats[txMode]) || {};
+  const arr = Object.entries(ps).filter(([name]) => name !== 'AUD/CAD OTC').map(([name, v]) => {
+    const tot = (v.w || 0) + (v.l || 0);
+    return { name, w: v.w || 0, l: v.l || 0, n: +(v.n || 0), wr: tot ? Math.round((v.w / tot) * 100) : 0 };
+  });
+  const gains = arr.filter(x => x.n >= 0).sort((a, b) => b.n - a.n);
+  const losses = arr.filter(x => x.n < 0).sort((a, b) => a.n - b.n);
+
+  const row = x => '<div class="list-row"><div style="display:flex;align-items:center;gap:10px;min-width:0">' + assetLogoHtml(x.name, 24) + '<div><b>' + esc(x.name) + '</b><div class="muted num">' + x.w + ' V / ' + x.l + ' D · ' + x.wr + ' %</div></div></div><span class="num ' + (x.n >= 0 ? 'pos' : 'neg') + '" style="font-weight:800">' + money(x.n) + '</span></div>';
+  $('topGains').innerHTML = gains.length ? gains.map(row).join('') : '<p class="muted" style="margin:0">Aucun actif rentable.</p>';
+  $('topLosses').innerHTML = losses.length ? losses.map(row).join('') : '<p class="muted" style="margin:0">Aucun actif déficitaire.</p>';
+
+  const trades = (h && h.trades) || (S.recent_trades && S.recent_trades[txMode]) || [];
+  $('txCount').textContent = trades.length + ' opération' + (trades.length > 1 ? 's' : '');
+  $('txBody').innerHTML = trades.length ? trades.map(t => {
+    const tm = t.ts ? new Date(t.ts * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '–';
+    const stTxt = t.st === 'win' ? 'WIN' : t.st === 'loss' ? 'LOSS' : 'DRAW';
+    return '<tr><td class="num muted">#' + t.i + '</td><td><div style="display:flex;align-items:center;gap:8px">' + assetLogoHtml(t.pair, 22) + '<b>' + esc(t.pair || '—') + '</b></div></td><td class="' + (t.dir === 'call' ? 'dir-up' : 'dir-down') + '">' + dirLabel(t.dir) + '</td><td class="r num">$' + f2(t.stake) + '</td><td class="r num ' + (t.pnl > 0 ? 'pos' : t.pnl < 0 ? 'neg' : '') + '">' + money(t.pnl) + '</td><td class="num">' + stTxt + '</td><td class="num muted">' + tm + '</td></tr>';
+  }).join('') : '<tr><td colspan="7" class="muted" style="text-align:center;padding:20px">Aucune opération enregistrée.</td></tr>';
+}
+
+function renderCfg() {
+  if (!S) return;
+  $('cfgStratPane').hidden = (cfgTab !== 'strategy');
+  $('cfgEnginesPane').hidden = (cfgTab !== 'engines');
+  $('cfgTabStrat').classList.toggle('active', cfgTab === 'strategy');
+  $('cfgTabEngines').classList.toggle('active', cfgTab === 'engines');
+
+  const mgDesc = {
+    x2: 'Double la mise après chaque perte ; revient au lot initial après un gain.',
+    classic: '(Mise initiale + pertes de la série) ÷ rendement de l\'actif.',
+    exact: 'Calibre le lot uniquement pour atteindre la cible fixée dans Planning.'
+  };
+  document.querySelectorAll('#mgChips .chip').forEach(b => {
+    b.classList.toggle('active', b.dataset.mg === (S.mg || 'x2'));
+    b.onclick = () => act('/api/config', { mg: b.dataset.mg });
+  });
+  $('mgDesc').textContent = mgDesc[S.mg || 'x2'];
+
+  const p = (S.pairs && S.pairs[S.p]) || { pay: 85 };
+  const pay = p.pay / 100;
+  let loss = 0; const steps = [];
+  for (let i = 0; i < 4; i++) {
+    let st = S.base;
+    if (loss > 0) st = S.mg === 'x2' ? steps[i - 1] * 2 : S.mg === 'classic' ? Math.ceil((S.base + loss / pay) * 100) / 100 : Math.ceil(((S.goal || 5) + loss) / pay * 100) / 100;
+    st = Math.max(1, Math.round(st * 100) / 100);
+    steps.push(st);
+    loss += st;
+  }
+  $('mgPreview').textContent = 'Série estimée : ' + steps.map(v => '$' + f2(v)).join(' → ');
+  $('alToggle').checked = !!S.alerts;
+
+  $('partnersList').innerHTML = PARTNERS.map(pt =>
+    '<div class="fx-glass" style="padding:12px;border-radius:14px">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="font-size:13px">' + esc(pt.name) + '</b><span class="kicker" style="color:' + pt.color + ';margin:0">' + esc(pt.tag) + '</span></div>' +
+    '<div class="muted" style="font-size:11px;margin-top:6px">' + esc(pt.desc) + '</div></div>'
+  ).join('');
+
+  const off = new Set(S.sig_off || []);
+  $('cfgAnalyses').innerHTML = SIG_DEFS.map(([k, title, desc]) => {
+    const on = !off.has(k);
+    return '<div class="list-row"><div><b>' + esc(title) + '</b><div class="muted">' + esc(desc) + '</div></div><button type="button" class="switch-btn' + (on ? ' on' : '') + '" data-ak="' + k + '"><i></i><span>' + (on ? 'ON' : 'OFF') + '</span></button></div>';
+  }).join('');
+  $('cfgAnalyses').querySelectorAll('[data-ak]').forEach(b => b.onclick = () => {
+    const k = b.dataset.ak;
+    const next = new Set(S.sig_off || []);
+    if (next.has(k)) next.delete(k); else next.add(k);
+    act('/api/config', { sig_off: [...next] });
+  });
+}
+
+function renderAcct() {
+  if (!S) return;
+  const connected = !!(S.conn && (S.conn.demo || S.conn.real));
+  $('acctStatus').textContent = connected ? ('Connecté · ID ' + (S.po_aff_id || 'actif')) : 'Aucun portefeuille connecté.';
+  $('acctDemo').textContent = S.bal.demo != null ? '$' + f2(S.bal.demo) : '–';
+  $('acctReal').textContent = S.bal.real != null ? '$' + f2(S.bal.real) : '–';
+  $('connForm').hidden = connected;
+  $('btnConnect').textContent = connected ? 'Déconnecter le portefeuille' : 'Connecter le portefeuille';
+  $('btnConnect').className = 'btn btn-block ' + (connected ? 'btn-danger' : 'btn-primary');
+}
+
+function render() {
+  if (!S) return;
+  const connected = !!(S.conn && (S.conn.demo || S.conn.real));
+  if (connected === undefined) return;
+  $('connLabel').textContent = connected ? (S.mode === 'real' ? 'Réel' : 'Démo') : 'Portefeuille';
+  $('connBtn').classList.toggle('on', connected);
+  $('topModeDemo').classList.toggle('active-demo', S.mode === 'demo');
+  $('topModeReal').classList.toggle('active-real', S.mode === 'real');
+
+  if (S.po_ref_link) { $('authRefLink').href = S.po_ref_link; $('acctPoRefLink').href = S.po_ref_link; }
+  document.querySelectorAll('.adminLink').forEach(e => e.hidden = !S.is_admin);
+  if ($('bottomNavIn')) $('bottomNavIn').classList.toggle('has-admin', !!S.is_admin);
+
+  if (!S.connected && !(S.is_admin && view === 'admin')) { $('gateScr').hidden = true; showAuth(true); return; }
+  showAuth(false);
+  if (S.pending) {
+    $('gtT').textContent = 'Accès en attente de validation';
+    $('gtX').textContent = 'Ton SSID est connecté. L\'administrateur doit maintenant approuver ton inscription.';
+    $('gateScr').hidden = false;
+    return;
+  }
+  $('gateScr').hidden = true;
+  if (view === 'home') renderHome();
+  if (view === 'trading') renderTrading();
+  if (view === 'tx') renderTx();
+  if (view === 'cfg') renderCfg();
+  if (view === 'acct') renderAcct();
+}
+
+/* Events */
+$('spGo').onclick = () => { const sp = $('splash'); sp.classList.add('off'); setTimeout(() => sp.remove(), 320); };
+setTimeout(() => { const sp = $('splash'); if (sp) { sp.classList.add('off'); setTimeout(() => sp.remove(), 320); } }, 5000);
+$('gtB').onclick = refresh;
+setInterval(() => { if (!document.hidden && S && S.pending && S.connected) refresh(); }, 10000);
+$('brandHome').onclick = e => { e.preventDefault(); showView('home'); };
+document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => showView(b.dataset.nav));
+$('connBtn').onclick = () => showView('acct');
+
+$('topModeDemo').onclick = () => act('/api/config', { mode: 'demo' });
+$('topModeReal').onclick = () => act('/api/config', { mode: 'real' });
+$('btnHomeTrade').onclick = () => showView('trading');
+$('btnHomeTx').onclick = () => showView('tx');
+
+$('tabAssets').onclick = () => { marketSub = 'assets'; marketSessionOpen = false; renderTrading(); };
+$('tabSignals').onclick = () => { marketSub = 'signals'; marketSessionOpen = false; renderTrading(); };
+$('btnBackToMarket').onclick = () => { marketSessionOpen = false; renderTrading(); };
+$('btnOpenPlanning').onclick = () => { renderPlanning(); $('planningBg').hidden = false; };
+$('btnOpenPlanning2').onclick = () => { renderPlanning(); $('planningBg').hidden = false; };
+
+document.querySelectorAll('#payoutBandTabs button').forEach(b => b.onclick = () => {
+  payoutBand = b.dataset.band;
+  document.querySelectorAll('#payoutBandTabs button').forEach(x => x.classList.toggle('active', x === b));
+  renderPairs();
+});
+
+$('goalAddBtn').onclick = () => {
+  const v = parseFloat($('goalInput').value);
+  if (v > 0) { const arr = getGoals(); arr.push(v); $('goalInput').value = ''; setGoals(arr); }
+};
+
+$('btnDirCall').onclick = async () => { await act('/api/config', { dir: 'call' }); dirChosen = true; renderTerminal(); };
+$('btnDirPut').onclick = async () => { await act('/api/config', { dir: 'put' }); dirChosen = true; renderTerminal(); };
+$('btnChangeDir').onclick = () => { dirChosen = false; renderTerminal(); };
+$('btnLaunch').onclick = launch;
+$('btnStopSession').onclick = async () => { await act('/api/stop'); dirChosen = false; };
+$('btnPauseSession').onclick = () => act('/api/pause');
+$('btnNewTrade').onclick = () => { dirChosen = false; renderTerminal(); };
+$('btnSeeTx').onclick = () => showView('tx');
+$('stripOpenTerm').onclick = () => { marketSessionOpen = true; renderTrading(); };
+$('btnRefreshPairs').onclick = async () => { const j = await api('/api/pairs/refresh', 'POST', {}); if (j && j.pairs) { S.pairs = j.pairs; renderPairs(); } };
+$('pairSearch').oninput = renderPairs;
+document.querySelectorAll('#pairGroupFilter button').forEach(b => b.onclick = () => {
+  pairGrp = b.dataset.grp;
+  document.querySelectorAll('#pairGroupFilter button').forEach(x => x.classList.toggle('active', x === b));
+  renderPairs();
+});
+document.querySelectorAll('#sigFilter button').forEach(b => b.onclick = () => {
+  sigFilter = b.dataset.sk;
+  document.querySelectorAll('#sigFilter button').forEach(x => x.classList.toggle('active', x === b));
+  renderSignals();
+});
+
+$('cfgTabStrat').onclick = () => { cfgTab = 'strategy'; renderCfg(); };
+$('cfgTabEngines').onclick = () => { cfgTab = 'engines'; renderCfg(); };
+$('txModeDemo').onclick = () => { txMode = 'demo'; loadTx(); };
+$('txModeReal').onclick = () => { txMode = 'real'; loadTx(); };
+$('alToggle').onchange = e => act('/api/config', { alerts: e.target.checked });
+
+$('btnOpenFaqModal').onclick = () => openModal('Foire aux questions',
+  '<p><b>Comment lancer une séance ?</b><br>Ouvrez Marché, sélectionnez un actif ou un signal, choisissez le Sens du marché puis appuyez sur Négocier.</p>' +
+  '<p><b>Comment régler la mise et le gain cible ?</b><br>Appuyez sur le bouton Planning en haut de l\'onglet Marché.</p>' +
+  '<p><b>Où voir la Tarte du jour et mOz ?</b><br>La Tarte du jour est dans Opérations et mOz est dans Paramètres.</p>'
+);
+$('btnOpenTermsModal').onclick = () => openModal("Conditions d'utilisation",
+  '<p><b>1. Guide des onglets :</b> Accueil (présentation et courbes), Marché (actifs, signaux, Planning et session), Opérations (Tarte du jour et historique), Paramètres (stratégie, 9 moteurs, mOz et FAQ).</p>' +
+  '<p><b>2. Placer un trade :</b> Ouvrez Marché, choisissez un actif, sélectionnez le Sens du marché puis Négocier. Utilisez Suspendre ou Encaisser à tout moment.</p>' +
+  '<p><b>3. Responsabilité :</b> Le trading comporte des risques financiers. Négociez avec discipline selon votre capital.</p>'
+);
+
+$('btnConnect').onclick = async () => {
+  if (S && (S.conn.demo || S.conn.real)) { await act('/api/disconnect'); return; }
+  await act('/api/connect', { ssid: $('poSsid').value, consent: $('poConsent').checked });
+  $('poSsid').value = '';
+};
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-info]');
+  if (btn && INFO_TEXTS[btn.dataset.info]) {
+    const [t, body] = INFO_TEXTS[btn.dataset.info];
+    openModal(t, '<p style="margin:0">' + esc(body) + '</p>');
+  }
+});
+
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  $('authErr').textContent = '';
+  $('authSubmit').disabled = true;
+  $('authSubmit').textContent = 'Connexion en cours…';
+  const body = { ssid: $('authSsid').value, consent: $('authConsent').checked };
+  const headers = { 'Content-Type': 'application/json', 'X-Init-Data': (tg && tg.initData) || '' };
+  try {
+    const r = await fetch(inTg ? '/api/connect' : '/api/auth/ssid', { method: 'POST', headers, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) $('authErr').textContent = j.error || 'Connexion impossible.';
+    else {
+      if (j.token) saveToken(j.token);
+      $('authSsid').value = '';
+      await refresh();
+    }
+  } catch (_) { $('authErr').textContent = 'Serveur momentanément indisponible.'; }
+  $('authSubmit').disabled = false;
+  $('authSubmit').textContent = 'Se connecter';
+};
+$('btnLogout').onclick = async () => {
+  if (authToken) await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + authToken } }).catch(() => {});
+  saveToken('');
+  S = null;
+  showAuth(true);
+};
+
+$('authLogoutWrap').hidden = !authToken;
+function adminRow(u) {
+  const state = u.admin ? 'Administrateur' : u.blocked ? 'Bloqué' : !u.approved ? 'En attente' : u.running ? 'En séance' : 'Accepté';
+  const btn = (cls, actName, label) => '<button type="button" class="btn btn-sm ' + cls + '" data-a="' + actName + '" data-u="' + u.uid + '">' + label + '</button>';
+  return '<div class="list-row"><div><b>' + esc(u.name || u.uid) + '</b><div class="muted">' + state + '</div><div class="muted num">ID Pocket Option : ' + esc(u.po_uid || 'pas encore connecté') + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (u.admin ? '' :
+      (!u.approved ? btn('btn-primary', 'approve', 'Accepter') : '') +
+      btn('btn-ghost', u.blocked ? 'unblock' : 'block', u.blocked ? 'Débloquer' : 'Bloquer') +
+      btn('btn-danger-soft', 'delete', 'Supprimer')) + '</div></div>';
+}
+async function adminAction(uid, action, value) {
+  await api('/api/admin/user', 'POST', { uid, action, value });
+  await loadAdmin();
+}
+async function loadAdmin() {
+  const j = await api('/api/admin/users');
+  if (!j) return;
+  const waiting = u => !u.approved && !u.blocked && !u.admin;
+  $('admPending').innerHTML = j.users.filter(waiting).map(adminRow).join('') || '<p class="muted">Aucune demande en attente.</p>';
+  $('admUsers').innerHTML = j.users.filter(u => !waiting(u)).map(adminRow).join('') || '<p class="muted">Aucun utilisateur.</p>';
+  $('view-admin').querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const uid = +b.dataset.u, a = b.dataset.a;
+    if (a === 'approve') adminAction(uid, 'approve');
+    else if (a === 'delete') askConfirm('Supprimer cet utilisateur ?', 'Son compte et son historique seront effacés.', () => adminAction(uid, 'delete'));
+    else adminAction(uid, 'block', a === 'block');
+  });
+}
+document.querySelectorAll('.adminGo').forEach(b => b.onclick = () => { showAuth(false); showView('admin'); });
+
+renderAdages();
+// retire : presentation, maximes, bilan mensuel
+['sbar0', 'heroSlide0', 'homeAdage'].forEach(id => { let e = $(id); while (e && e.parentElement.id !== 'view-home') e = e.parentElement; if (e) e.hidden = true; });
+const month = $('kpiMonth').closest('.kpi-card'); month.hidden = true; month.parentElement.className = 'grid-2';
+$('sigMarquee').closest('.marquee').hidden = true;
+refresh();
+let busy = false;
+setInterval(async () => { if (busy || document.hidden || !(view === 'trading' || (S && S.running))) return; busy = true; try { await refresh(); } finally { busy = false; } }, 3000);
+setInterval(() => { if (!document.hidden && view === 'trading') loadSignals(); }, 8000);
+</script>
+</body>
+</html>
