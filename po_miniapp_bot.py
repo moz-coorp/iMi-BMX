@@ -13,7 +13,7 @@ import re
 import secrets
 import time
 from datetime import datetime
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, urlparse
 
 from aiohttp import web
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update, WebAppInfo
@@ -45,10 +45,10 @@ MENTOR_CONTACT = os.environ.get("MENTOR_CONTACT", "nikofblade").lstrip("@")
 WEB_UID_BASE = 900_000_000_000
 REF_LINK = "https://u3.shortink.io/register?utm_campaign=873648&utm_source=affiliate&utm_medium=sr&a=SvDENKgyK8gU3U&al=1811306&ac=myzimindoza&cid=991602&code=MYZIMIND"
 
-EXCLUDED_CODES = {"audcadotc", "audcad"}
-EXCLUDED_NAMES = {"AUD/CAD OTC"}
+EXCLUDED_CODES = {"audcadotc", "audcad", "appleotc", "aaplotc", "aapl"}
+EXCLUDED_NAMES = {"AUD/CAD OTC", "Apple OTC"}
 
-# Liste complète des paires (AUD/CAD OTC définitivement retirée)
+# Liste complète des paires (AUD/CAD OTC et Apple OTC définitivement retirées)
 PAIR_CANDIDATES = {
     "dev": [
         ("EUR/USD OTC", ["EURUSD_otc"], 92, True),
@@ -114,7 +114,6 @@ PAIR_CANDIDATES = {
         ("Johnson & Johnson OTC", ["JNJ_otc", "Johnson_Johnson_otc"], 89, False),
         ("Cisco OTC", ["CSCO_otc", "Cisco_otc"], 88, False),
         ("Alibaba OTC", ["BABA_otc", "Alibaba_otc"], 88, False),
-        ("Apple OTC", ["AAPL_otc", "Apple_otc"], 86, False),
         ("Intel OTC", ["INTC_otc", "Intel_otc"], 86, False),
         ("Amazon OTC", ["AMZN_otc", "Amazon_otc"], 79, False),
         ("Google OTC", ["GOOGL_otc", "Google_otc"], 79, False),
@@ -133,6 +132,9 @@ MIN_STAKE = 1.0
 BASE_LOCK_STAKE = 10.0
 BASE_LOCK_BALANCE = 1000.0
 SIG_KINDS = ("trend", "zz", "sr", "rb", "imp", "wm", "pb", "sq", "pa")
+VALID_DURS = (5, 30, 60, 120, 180)
+CANDLE_TFS = (5, 10, 15, 20, 30, 60, 120, 180)
+VALID_MGS = ("x2", "classic", "exact", "flat")
 
 
 def is_admin(uid: int) -> bool:
@@ -191,12 +193,16 @@ _PAIRS_CACHE = [0.0, []]
 
 
 def eligible_pairs() -> list:
-    return [(p["sdk"], p["n"]) for p in DEFAULT_PAIRS
-            if PAY_MIN <= (current_pay(p) or 0) <= PAY_MAX and p["n"] not in EXCLUDED_NAMES]
+    return [
+        (p["sdk"], p["n"]) for p in DEFAULT_PAIRS
+        if PAY_MIN <= (current_pay(p) or 0) <= PAY_MAX
+        and p["n"] not in EXCLUDED_NAMES
+        and _norm_code(p["sdk"]) not in EXCLUDED_CODES
+    ]
 
 
 def tf_signals(tf: int) -> dict:
-    """Tendance calculée sur des bougies de `tf` secondes (paires 85-92 %)."""
+    """Tendance calculée sur des bougies de `tf` secondes (paires 85-92 % uniquement)."""
     now, live, ready, pairs = time.time(), [], 0, eligible_pairs()
     for sdk, name in pairs:
         dq = trend.TRACKER.ticks.get(trend._norm(sdk))
@@ -208,8 +214,13 @@ def tf_signals(tf: int) -> dict:
         ready += 1
         score, _ = trend.TRACKER._tf_score(closes)
         if abs(score) >= 0.6:
-            live.append({"i": _pair_index(sdk), "name": name, "d": "up" if score > 0 else "down",
-                         "s": int(round(abs(score) * 100)), "since": now})
+            live.append({
+                "i": _pair_index(sdk),
+                "name": name,
+                "d": "up" if score > 0 else "down",
+                "s": int(round(abs(score) * 100)),
+                "since": now,
+            })
     live.sort(key=lambda x: -x["s"])
     return {"tf": tf, "live": live[:8], "ready": ready, "eligible": len(pairs)}
 
@@ -221,17 +232,19 @@ def pairs_payload() -> list:
 
 
 def _pairs_payload() -> list:
-    """Retourne TOUTES les paires (aucun filtrage/masquage), classées en `high` (>= 80 %) et `low` (< 80 %)."""
+    """Retourne TOUTES les paires autorisées, classées en `high` (>= 80 %) et `low` (< 80 %)."""
     out = []
     for p in DEFAULT_PAIRS:
         if p["n"] in EXCLUDED_NAMES or _norm_code(p["sdk"]) in EXCLUDED_CODES:
             continue
         pay = current_pay(p)
+
         def safe_an(fn):
             try:
                 return fn(p["sdk"])
             except Exception:
                 return {"d": "none", "s": 0}
+
         tr = safe_an(trend.TRACKER.analyze)
         zz = safe_an(trend.ZIGZAG.analyze)
         sr = safe_an(trend.SR.analyze)
@@ -261,7 +274,7 @@ def martingale_stake(base: float, series_loss: float, payout: float, balance=Non
     """Calcul martingale sécurisé : applique MIN_STAKE, MAX_STAKE et solde sur TOUS les modes."""
     p = max(float(payout), 0.5)
     base = max(MIN_STAKE, float(base))
-    if series_loss <= 0:
+    if series_loss <= 0 or mode == "flat":
         stake = base
     elif mode == "x2":
         stake = round(max(float(last or base), base) * 2.0, 2)
@@ -332,8 +345,17 @@ def init_db():
 
 
 USER_SESSIONS = {}
+USER_LOCKS = {}
 PENDING_NOTIFY = []
 TG_APP = None
+
+
+def get_user_lock(uid: int) -> asyncio.Lock:
+    lock = USER_LOCKS.get(uid)
+    if lock is None:
+        lock = asyncio.Lock()
+        USER_LOCKS[uid] = lock
+    return lock
 
 
 async def notify_user(uid: int, text: str):
@@ -350,7 +372,7 @@ async def pending_notify_loop():
         try:
             while PENDING_NOTIFY:
                 uid, name, username = PENDING_NOTIFY.pop(0)
-                txt = "Nouvelle inscription à valider : %s%s\n\nOuvre l'app → Paramètres → Administration." % (
+                txt = "Nouvelle inscription à valider : %s%s\n\nOuvre l'app → Admin." % (
                     name or uid,
                     (" (@%s)" % username) if username else "",
                 )
@@ -388,6 +410,23 @@ def set_sig_off(uid: int, kinds) -> list:
     return clean
 
 
+def engine_enabled_anywhere(kind: str) -> bool:
+    """Retourne True uniquement si au moins un utilisateur actif laisse ce moteur allumé."""
+    try:
+        conn = community.connect(DB_PATH)
+        rows = conn.execute("SELECT COALESCE(sig_off,'') FROM users WHERE COALESCE(approved,1)=1 AND COALESCE(blocked,0)=0").fetchall()
+        conn.close()
+        if not rows:
+            return True
+        for (raw_off,) in rows:
+            off_set = {x for x in str(raw_off or "").split(",") if x in SIG_KINDS}
+            if kind not in off_set:
+                return True
+        return False
+    except Exception:
+        return True
+
+
 def get_session(uid: int, name: str = "Trader", username: str = ""):
     if uid not in USER_SESSIONS:
         conn = community.connect(DB_PATH)
@@ -409,8 +448,9 @@ def get_session(uid: int, name: str = "Trader", username: str = ""):
         conn.close()
 
         decrypted_ssid = secretbox.decrypt(row[8] or "")
-        mg_val = row[18] if row[18] in ("x2", "classic", "exact") else "x2"
-        dur_val = 5
+        mg_val = row[18] if row[18] in VALID_MGS else "x2"
+        raw_dur = int(row[19] or 5)
+        dur_val = raw_dur if raw_dur in VALID_DURS else 5
 
         USER_SESSIONS[uid] = {
             "uid": uid,
@@ -428,7 +468,6 @@ def get_session(uid: int, name: str = "Trader", username: str = ""):
             "ssid_warned": bool(row[11]),
             "bal": {"demo": row[12], "real": row[13]},
             "hist": {"demo": json.loads(row[14] or "[]"), "real": json.loads(row[15] or "[]")},
-            # FIX : utilise le SSID DÉCHIFFRÉ (évite la fausse déconnexion après redémarrage Railway)
             "conn": conn_from_ssid(decrypted_ssid),
             "notice_ack": bool(row[16]),
             "alerts": community.get_alerts(DB_PATH, uid),
@@ -436,6 +475,7 @@ def get_session(uid: int, name: str = "Trader", username: str = ""):
             "approved": bool(row[17]) or is_admin(uid),
             "po": None,
             "mode": "demo",
+            "world": "imi",
             "p": 0,
             "dir": "call",
             "base": 1.0,
@@ -448,6 +488,7 @@ def get_session(uid: int, name: str = "Trader", username: str = ""):
             "pause_req": False,
             "stopped": False,
             "placed": 0,
+            "loss_streak": 0,
             "next": 1.0,
             "net": 0.0,
             "trades": [],
@@ -456,11 +497,6 @@ def get_session(uid: int, name: str = "Trader", username: str = ""):
             "task": None,
         }
     return USER_SESSIONS[uid]
-
-
-def mask_alias(name: str, uid: int) -> str:
-    clean = (name or f"User{uid}").strip() or f"User{uid}"
-    return clean[:2] + "***"
 
 
 def verify_init_data(init_data: str) -> dict:
@@ -491,8 +527,11 @@ def build_state_payload(s: dict) -> dict:
     uid = s["uid"]
     modes = ("demo", "real")
     pair_obj = DEFAULT_PAIRS[s["p"]] if 0 <= s["p"] < len(DEFAULT_PAIRS) else DEFAULT_PAIRS[0]
-    keys = ("mode", "conn", "bal", "hist", "p", "dir", "base", "dur", "goal", "running", "paused",
-            "pause_req", "stopped", "placed", "next", "mg", "net", "trades", "err", "notice_ack", "alerts", "sig_off")
+    keys = (
+        "mode", "world", "conn", "bal", "hist", "p", "dir", "base", "dur", "goal",
+        "running", "paused", "pause_req", "stopped", "placed", "loss_streak",
+        "next", "mg", "net", "trades", "err", "notice_ack", "alerts", "sig_off",
+    )
     out = {k: s.get(k) for k in keys}
     out.update({
         "uid": uid,
@@ -503,7 +542,7 @@ def build_state_payload(s: dict) -> dict:
         "connected": bool(s["po_ssid"]),
         "pairs": pairs_payload(),
         "pstats": {m: community.pair_stats(DB_PATH, uid, m) for m in modes},
-        "recent_trades": {m: community.recent_trades(DB_PATH, uid, m, 100) for m in modes},
+        "recent_trades": {m: community.recent_trades(DB_PATH, uid, m, 20) for m in modes},
         "active_pair": pair_obj["n"],
         "active_dir": s["dir"],
         "end_reason": s.get("end_reason", ""),
@@ -676,6 +715,11 @@ ALERT_GAP = 90
 async def send_signal_alerts(sig: dict, kind: str = "trend"):
     if TG_APP is None:
         return
+    if sig.get("name") in EXCLUDED_NAMES:
+        return
+    elig_names = {n for _, n in eligible_pairs()}
+    if sig.get("name") not in elig_names:
+        return
     uids = [u for u in community.alert_users(DB_PATH) if kind not in get_sig_off(u)]
     if not uids:
         return
@@ -684,6 +728,8 @@ async def send_signal_alerts(sig: dict, kind: str = "trend"):
         "trend": "Tendance",
         "zz": "Zigzag",
         "sr": "Plancher / Plafond",
+        "rb": "Rebond BB",
+        "imp": "Impulsion",
         "wm": "Double W/M",
         "pb": "Pullback EMA",
         "sq": "Squeeze Cassure",
@@ -758,7 +804,11 @@ async def signal_loop():
         try:
             pairs = eligible_pairs()
             for kind, engine in (("trend", trend.SIGNALS), ("zz", trend.SIGNALS_ZZ)):
+                if not engine_enabled_anywhere(kind):
+                    continue
                 for sig in engine.step(pairs):
+                    if sig.get("name") in EXCLUDED_NAMES:
+                        continue
                     community.add_signal(DB_PATH, sig["ts"], sig["sdk"], sig["name"], sig["d"], sig["s"], sig.get("price"), kind)
                     await send_signal_alerts(sig, kind)
             evaluate_signals()
@@ -782,8 +832,13 @@ async def event_signal_loop():
         try:
             pairs = eligible_pairs()
             for kind, engine in engines:
+                if not engine_enabled_anywhere(kind):
+                    continue
                 for sig in engine.step(pairs):
+                    if sig.get("name") in EXCLUDED_NAMES:
+                        continue
                     community.add_signal(DB_PATH, sig["ts"], sig["sdk"], sig["name"], sig["d"], sig["s"], sig.get("price"), kind)
+                    await send_signal_alerts(sig, kind)
         except Exception:
             logger.exception("Erreur event_signal_loop")
         await asyncio.sleep(2)
@@ -822,6 +877,7 @@ async def trading_loop(s: dict):
     series_loss = 0.0
     errors = 0
     s["end_reason"] = ""
+    s["loss_streak"] = 0
     s["next"] = s["base"]
     s["net"] = 0.0
     s["placed"] = 0
@@ -840,8 +896,9 @@ async def trading_loop(s: dict):
 
             idx = s["placed"] + 1
             stake = round(s["next"], 2)
-            pair_obj = DEFAULT_PAIRS[s["p"]]
-            dur = 5
+            pair_obj = DEFAULT_PAIRS[s["p"]] if 0 <= s["p"] < len(DEFAULT_PAIRS) else DEFAULT_PAIRS[0]
+            raw_dur = int(s.get("dur", 5) or 5)
+            dur = raw_dur if raw_dur in VALID_DURS else 5
             direction = s["dir"]
             ts_open = time.time()
 
@@ -850,6 +907,7 @@ async def trading_loop(s: dict):
                 "pair": pair_obj["n"],
                 "dir": direction,
                 "mode": s["mode"],
+                "dur": dur,
                 "st": "open",
                 "stake": stake,
                 "pnl": 0.0,
@@ -861,10 +919,10 @@ async def trading_loop(s: dict):
 
             try:
                 status, pnl, new_bal = await s["po"].trade(pair_obj["sdk"], direction, stake, dur)
-            except AssetError as exc:
+            except AssetError:
                 s["trades"].remove(trade_rec)
                 s["placed"] = idx - 1
-                s["err"] = "%s est momentanément indisponible sur Pocket Option (%s). Choisis une autre paire." % (pair_obj["n"], exc)
+                s["err"] = "%s est momentanément indisponible sur Pocket Option. Choisis une autre paire." % pair_obj["n"]
                 break
             except Exception as exc:
                 s["trades"].remove(trade_rec)
@@ -888,8 +946,10 @@ async def trading_loop(s: dict):
                 if stake > 0 and pnl > 0 and 0.4 <= pnl / stake <= 0.99:
                     PAIR_LIVE_PAY[pair_obj["sdk"]] = round(100 * pnl / stake, 1)
                 series_loss = 0.0
+                s["loss_streak"] = 0
             elif status == "loss":
                 series_loss += (-pnl) if pnl < 0 else stake
+                s["loss_streak"] = int(s.get("loss_streak", 0)) + 1
 
             s["net"] = round(s["net"] + pnl, 2)
             if new_bal is not None:
@@ -907,9 +967,10 @@ async def trading_loop(s: dict):
                 s["hist"][s["mode"]].append(s["bal"][s["mode"]])
 
             pay_now = current_pay(pair_obj) / 100.0
+            mg_mode = s.get("mg", "x2")
             s["next"] = martingale_stake(
                 s["base"], series_loss, pay_now, s["bal"][s["mode"]],
-                need=s["goal"] - s["net"], mode=s.get("mg", "x2"), last=stake,
+                need=s["goal"] - s["net"], mode=mg_mode, last=stake,
             )
 
             conn = community.connect(DB_PATH)
@@ -924,7 +985,13 @@ async def trading_loop(s: dict):
             conn.commit()
             conn.close()
 
-            if s["net"] >= s["goal"] - 1e-9:
+            # En mode Planning (hors Trade libre), HIRO BMX s'arrête automatiquement après 2 pertes consécutives
+            if s.get("world") == "hiro" and mg_mode != "flat" and s["loss_streak"] >= 2:
+                s["end_reason"] = "2 pertes consécutives : pause automatique de sécurité. Relance l'analyse pour préparer une nouvelle entrée."
+                break
+
+            # En Trade libre (flat), pas d'arrêt automatique sur gain ni sur perte
+            if mg_mode != "flat" and s["net"] >= s["goal"] - 1e-9:
                 s["end_reason"] = "Objectif TP de $%.2f atteint : séance terminée." % s["goal"]
                 break
 
@@ -932,9 +999,11 @@ async def trading_loop(s: dict):
                 s["err"] = "Solde insuffisant pour la prochaine mise : séance arrêtée."
                 break
 
-    except Exception as exc:
+    except asyncio.CancelledError:
+        s["err"] = ""
+    except Exception:
         logger.exception("Erreur trading_loop")
-        s["err"] = "Séance interrompue : %s" % exc
+        s["err"] = "Séance interrompue suite à une erreur de connexion Pocket Option."
     finally:
         s["running"] = False
         try:
@@ -947,6 +1016,7 @@ async def trading_loop(s: dict):
 AUTH_SESSION_TTL = 7 * 24 * 3600
 AUTH_RATE_WINDOW = 300
 AUTH_RATE_MAX = 8
+AUTH_COOKIE_NAME = "imi_sid"
 AUTH_FAILED = {}
 
 
@@ -954,11 +1024,41 @@ def _token_hash(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
-def _extract_bearer(request: web.Request) -> str:
+def _extract_token(request: web.Request) -> str:
     hdr = request.headers.get("Authorization", "")
     if hdr.startswith("Bearer "):
-        return hdr[7:].strip()
-    return ""
+        tok = hdr[7:].strip()
+        if tok:
+            return tok
+    return (request.cookies.get(AUTH_COOKIE_NAME) or "").strip()
+
+
+def _request_is_https(request: web.Request) -> bool:
+    proto = request.headers.get("X-Forwarded-Proto", "").split(",")[0].strip().lower()
+    return request.secure or proto == "https"
+
+
+def _set_auth_cookie(resp: web.StreamResponse, request: web.Request, token: str):
+    is_https = _request_is_https(request)
+    resp.set_cookie(
+        AUTH_COOKIE_NAME,
+        token,
+        max_age=AUTH_SESSION_TTL,
+        httponly=True,
+        secure=is_https,
+        samesite="None" if is_https else "Lax",
+        path="/",
+    )
+
+
+def _clear_auth_cookie(resp: web.StreamResponse, request: web.Request):
+    is_https = _request_is_https(request)
+    resp.del_cookie(
+        AUTH_COOKIE_NAME,
+        path="/",
+        secure=is_https,
+        samesite="None" if is_https else "Lax",
+    )
 
 
 def _create_auth_session(uid: int) -> str:
@@ -992,12 +1092,21 @@ def _auth_rate_key(request: web.Request) -> str:
     return request.headers.get("X-Forwarded-For", "").split(",")[0].strip() or request.remote or "unknown"
 
 
+def _prune_auth_failed(now: float):
+    if len(AUTH_FAILED) > 512:
+        expired = [k for k, v in AUTH_FAILED.items() if v[1] <= now]
+        for k in expired:
+            AUTH_FAILED.pop(k, None)
+
+
 def _auth_rate_limited(key: str) -> bool:
+    now = time.time()
+    _prune_auth_failed(now)
     entry = AUTH_FAILED.get(key)
     if not entry:
         return False
     cnt, reset_at = entry
-    if reset_at <= time.time():
+    if reset_at <= now:
         AUTH_FAILED.pop(key, None)
         return False
     return cnt >= AUTH_RATE_MAX
@@ -1005,6 +1114,7 @@ def _auth_rate_limited(key: str) -> bool:
 
 def _auth_record_fail(key: str):
     now = time.time()
+    _prune_auth_failed(now)
     entry = AUTH_FAILED.get(key)
     if not entry or entry[1] <= now:
         AUTH_FAILED[key] = (1, now + AUTH_RATE_WINDOW)
@@ -1014,6 +1124,30 @@ def _auth_record_fail(key: str):
 
 def _auth_clear_fail(key: str):
     AUTH_FAILED.pop(key, None)
+
+
+def _verify_same_origin(request: web.Request):
+    """Vérifie l'origine sur les mutations authentifiées par cookie."""
+    if request.method not in ("POST", "PUT", "PATCH", "DELETE"):
+        return
+    if request.headers.get("X-Init-Data") or request.headers.get("Authorization", "").startswith("Bearer "):
+        return
+    origin = request.headers.get("Origin", "")
+    host = (request.headers.get("X-Forwarded-Host") or request.headers.get("Host") or "").split(",")[0].strip().lower()
+    if origin and host:
+        parsed = urlparse(origin)
+        if parsed.netloc.lower() != host:
+            raise web.HTTPForbidden(text=json.dumps({"error": "Origine non autorisée."}), content_type="application/json")
+
+
+async def _read_json(request: web.Request) -> dict:
+    try:
+        data = await request.json()
+    except Exception:
+        raise web.HTTPBadRequest(text=json.dumps({"error": "Requête JSON invalide."}), content_type="application/json")
+    if not isinstance(data, dict):
+        raise web.HTTPBadRequest(text=json.dumps({"error": "Format JSON attendu."}), content_type="application/json")
+    return data
 
 
 async def attach_ssid(s: dict, auth: dict, live: POLive):
@@ -1042,10 +1176,7 @@ async def attach_ssid(s: dict, auth: dict, live: POLive):
 
 async def handle_auth_ssid(request: web.Request):
     """Connexion hors Telegram : le SSID est l'identifiant, vérifié auprès de Pocket Option."""
-    try:
-        data = await request.json()
-    except Exception:
-        return web.json_response({"error": "Requête JSON invalide."}, status=400)
+    data = await _read_json(request)
     if not data.get("consent"):
         return web.json_response({"error": "Coche la case pour autoriser l'enregistrement de ta session."}, status=400)
     rk = _auth_rate_key(request)
@@ -1070,27 +1201,34 @@ async def handle_auth_ssid(request: web.Request):
     conn.execute("DELETE FROM auth_sessions WHERE uid=?", (uid,))
     conn.commit()
     conn.close()
-    return web.json_response({"token": _create_auth_session(uid)})
+    tok = _create_auth_session(uid)
+    resp = web.json_response({"ok": True, "token": tok})
+    _set_auth_cookie(resp, request, tok)
+    return resp
 
 
 async def handle_auth_logout(request: web.Request):
-    tok = _extract_bearer(request)
+    _verify_same_origin(request)
+    tok = _extract_token(request)
     if tok:
         conn = community.connect(DB_PATH)
         conn.execute("DELETE FROM auth_sessions WHERE token_hash=?", (_token_hash(tok),))
         conn.commit()
         conn.close()
-    return web.json_response({"ok": True})
+    resp = web.json_response({"ok": True})
+    _clear_auth_cookie(resp, request)
+    return resp
 
 
 async def get_user_from_request(request: web.Request) -> dict:
+    _verify_same_origin(request)
     tg_user = verify_init_data(request.headers.get("X-Init-Data", ""))
     uid = tg_user.get("id")
     if uid:
         name = f"{tg_user.get('first_name', 'Trader')} {tg_user.get('last_name', '')}".strip()
         username = tg_user.get("username", "")
     else:
-        acc = _lookup_auth_session(_extract_bearer(request))
+        acc = _lookup_auth_session(_extract_token(request))
         if not acc:
             raise web.HTTPUnauthorized(text=json.dumps({"error": "Connecte-toi avec ton SSID."}), content_type="application/json")
         uid, name, username = acc["uid"], acc["name"], ""
@@ -1128,6 +1266,7 @@ async def handle_state(request: web.Request):
 
 async def handle_signals(request: web.Request):
     s = await get_user_from_request(request)
+    off = set(s.get("sig_off") or [])
 
     tf = request.query.get("tf", "")
     if tf.isdigit() and int(tf) in SIG_TFS:
@@ -1135,10 +1274,13 @@ async def handle_signals(request: web.Request):
     ok = {sdk for sdk, _ in eligible_pairs()}
 
     def block(engine, kind):
+        if kind in off:
+            return {"live": [], "recent": [], "stats": None, "disabled": True}
         return {
-            "live": [_sig_view(g) for g in engine.live_list(30) if g["sdk"] in ok][:8],
+            "live": [_sig_view(g) for g in engine.live_list(30) if g["sdk"] in ok and g.get("name") not in EXCLUDED_NAMES][:8],
             "recent": community.recent_signals(DB_PATH, 15, kind),
             "stats": community.signal_stats(DB_PATH, 30, kind),
+            "disabled": False,
         }
 
     out = block(trend.SIGNALS, "trend")
@@ -1157,8 +1299,8 @@ async def handle_signals(request: web.Request):
 async def handle_candles(request: web.Request):
     """Bougies réelles de la paire sélectionnée, construites à partir des prix reçus."""
     s = await get_user_from_request(request)
-    tf = request.query.get("tf", "")
-    tf = int(tf) if tf.isdigit() and int(tf) in SIG_TFS else 5
+    tf_raw = request.query.get("tf", "")
+    tf = int(tf_raw) if tf_raw.isdigit() and int(tf_raw) in CANDLE_TFS else 5
     pair = DEFAULT_PAIRS[s["p"]] if 0 <= s["p"] < len(DEFAULT_PAIRS) else DEFAULT_PAIRS[0]
     dq = trend.TRACKER.ticks.get(trend._norm(pair["sdk"]))
     candles = trend.TRACKER._candles(dq, tf, 40, time.time()) if dq else []
@@ -1167,38 +1309,60 @@ async def handle_candles(request: web.Request):
 
 async def handle_config(request: web.Request):
     s = await get_user_from_request(request)
-    data = await request.json()
+    data = await _read_json(request)
 
     conn = community.connect(DB_PATH)
     c = conn.cursor()
     if data.get("mode") in ("demo", "real"):
         s["mode"] = data["mode"]
-    if data.get("mg") in ("x2", "classic", "exact"):
+    if data.get("world") in ("imi", "hiro"):
+        s["world"] = data["world"]
+    if data.get("mg") in VALID_MGS:
         s["mg"] = data["mg"]
         c.execute("UPDATE users SET mg=? WHERE uid=?", (s["mg"], s["uid"]))
     if "pair" in data:
-        idx = int(data["pair"])
+        try:
+            idx = int(data["pair"])
+        except (TypeError, ValueError):
+            conn.close()
+            return web.json_response({"error": "Paire invalide."}, status=400)
         if 0 <= idx < len(DEFAULT_PAIRS):
             s["p"] = idx
     if "dir" in data and data["dir"] in ("call", "put"):
         s["dir"] = data["dir"]
     if "sig_off" in data and isinstance(data["sig_off"], list):
-        s["sig_off"] = set_sig_off(s["uid"], data["sig_off"])
+        clean_off = [k for k in SIG_KINDS if k in set(data["sig_off"] or [])]
+        c.execute("UPDATE users SET sig_off=? WHERE uid=?", (",".join(clean_off), s["uid"]))
+        s["sig_off"] = clean_off
     if "alerts" in data:
         s["alerts"] = bool(data["alerts"])
-        community.set_alerts(DB_PATH, s["uid"], s["alerts"])
+        c.execute("UPDATE users SET alerts=? WHERE uid=?", (1 if s["alerts"] else 0, s["uid"]))
     if "base" in data:
-        new_base = min(float(data["base"]), BASE_LOCK_STAKE)
+        try:
+            raw_base = float(data["base"])
+        except (TypeError, ValueError):
+            conn.close()
+            return web.json_response({"error": "Mise invalide."}, status=400)
+        if not math.isfinite(raw_base):
+            conn.close()
+            return web.json_response({"error": "Mise invalide."}, status=400)
+        new_base = min(raw_base, BASE_LOCK_STAKE)
         if new_base >= BASE_LOCK_STAKE and (s["bal"]["real"] or 0) < BASE_LOCK_BALANCE:
             conn.close()
             return web.json_response({"error": "La mise de $10 se débloque quand ton solde réel atteint $1000."}, status=400)
-        s["base"] = max(MIN_STAKE, new_base)
+        s["base"] = max(MIN_STAKE, round(new_base, 2))
     if "dur" in data:
-        s["dur"] = 5
-        c.execute("UPDATE users SET dur=5 WHERE uid=?", (s["uid"],))
+        try:
+            raw_dur = int(data["dur"])
+        except (TypeError, ValueError):
+            raw_dur = 5
+        s["dur"] = raw_dur if raw_dur in VALID_DURS else 5
+        c.execute("UPDATE users SET dur=? WHERE uid=?", (s["dur"], s["uid"]))
     if "goal" in data:
         try:
-            s["goal"] = max(1.0, min(float(data["goal"]), 1000.0))
+            raw_goal = float(data["goal"])
+            if math.isfinite(raw_goal):
+                s["goal"] = max(1.0, min(round(raw_goal, 2), 1000.0))
         except (TypeError, ValueError):
             pass
     conn.commit()
@@ -1219,7 +1383,7 @@ async def po_restore(s: dict) -> POLive:
 
 async def handle_connect(request: web.Request):
     s = await get_user_from_request(request)
-    data = await request.json()
+    data = await _read_json(request)
     if not data.get("consent"):
         return web.json_response({"error": "Coche la case pour autoriser l'enregistrement de ta session."}, status=400)
     if s["running"]:
@@ -1236,50 +1400,56 @@ async def handle_connect(request: web.Request):
 
 async def handle_disconnect(request: web.Request):
     s = await get_user_from_request(request)
-    s["stopped"] = True
-    if s.get("po"):
-        await s["po"].close()
-        s["po"] = None
-    s["po_ssid"] = ""
-    s["conn"] = {"demo": False, "real": False}
-    conn = community.connect(DB_PATH)
-    conn.execute("UPDATE users SET po_ssid='' WHERE uid=?", (s["uid"],))
-    conn.commit()
-    conn.close()
+    async with get_user_lock(s["uid"]):
+        s["stopped"] = True
+        task = s.get("task")
+        if task and not task.done():
+            task.cancel()
+        if s.get("po"):
+            await s["po"].close()
+            s["po"] = None
+        s["po_ssid"] = ""
+        s["conn"] = {"demo": False, "real": False}
+        conn = community.connect(DB_PATH)
+        conn.execute("UPDATE users SET po_ssid='' WHERE uid=?", (s["uid"],))
+        conn.commit()
+        conn.close()
     return web.json_response(build_state_payload(s))
 
 
 async def handle_start(request: web.Request):
     s = await get_user_from_request(request)
-    if not is_validated(s):
-        return web.json_response({"error": "Ton accès au trading n'est pas encore validé par le mentor."}, status=403)
-    if s["running"]:
-        return web.json_response({"error": "Une séance est déjà en cours."}, status=400)
-    if s["base"] >= BASE_LOCK_STAKE and (s["bal"]["real"] or 0) < BASE_LOCK_BALANCE:
-        return web.json_response({"error": "La mise de $10 se débloque quand ton solde réel atteint $1000."}, status=400)
-    if not (s["conn"]["demo"] or s["conn"]["real"]):
-        return web.json_response({"error": "Compte Pocket Option non connecté."}, status=400)
+    async with get_user_lock(s["uid"]):
+        if not is_validated(s):
+            return web.json_response({"error": "Ton accès au trading n'est pas encore validé par le mentor."}, status=403)
+        if s["running"]:
+            return web.json_response({"error": "Une séance est déjà en cours."}, status=400)
+        if s["base"] >= BASE_LOCK_STAKE and (s["bal"]["real"] or 0) < BASE_LOCK_BALANCE:
+            return web.json_response({"error": "La mise de $10 se débloque quand ton solde réel atteint $1000."}, status=400)
+        if not (s["conn"]["demo"] or s["conn"]["real"]):
+            return web.json_response({"error": "Compte Pocket Option non connecté."}, status=400)
 
-    live = s.get("po")
-    if live is None or not live.connected:
-        try:
-            live = await po_restore(s)
-        except POError as e:
-            return web.json_response({"error": str(e)}, status=400)
-    if bool(live.is_demo) != (s["mode"] == "demo"):
-        kind = "démo" if live.is_demo else "réel"
-        return web.json_response({"error": "Ton SSID est celui du compte %s. Choisis ce mode ou reconnecte l'autre compte." % kind}, status=400)
+        live = s.get("po")
+        if live is None or not live.connected:
+            try:
+                live = await po_restore(s)
+            except POError as e:
+                return web.json_response({"error": str(e)}, status=400)
+        if bool(live.is_demo) != (s["mode"] == "demo"):
+            kind = "démo" if live.is_demo else "réel"
+            return web.json_response({"error": "Ton SSID est celui du compte %s. Choisis ce mode ou reconnecte l'autre compte." % kind}, status=400)
 
-    # nouvelle seance : on efface la precedente avant de repondre
-    s["trades"], s["placed"], s["net"], s["end_reason"] = [], 0, 0.0, ""
-    s["next"] = s["base"]
-    s["running"] = True
-    s["paused"] = False
-    s["pause_req"] = False
-    s["stopped"] = False
-    s["err"] = ""
-    s["task"] = asyncio.create_task(trading_loop(s))
-    return web.json_response(build_state_payload(s))
+        # Nouvelle séance : réinitialise la précédente avant de répondre
+        s["trades"], s["placed"], s["net"], s["end_reason"] = [], 0, 0.0, ""
+        s["loss_streak"] = 0
+        s["next"] = s["base"]
+        s["running"] = True
+        s["paused"] = False
+        s["pause_req"] = False
+        s["stopped"] = False
+        s["err"] = ""
+        s["task"] = asyncio.create_task(trading_loop(s))
+        return web.json_response(build_state_payload(s))
 
 
 async def handle_pause(request: web.Request):
@@ -1294,8 +1464,9 @@ async def handle_pause(request: web.Request):
 
 async def handle_stop(request: web.Request):
     s = await get_user_from_request(request)
-    s["stopped"] = True
-    s["paused"] = False
+    async with get_user_lock(s["uid"]):
+        s["stopped"] = True
+        s["paused"] = False
     return web.json_response(build_state_payload(s))
 
 
@@ -1308,7 +1479,9 @@ async def handle_notice_ack(request: web.Request):
 
 async def handle_history(request: web.Request):
     s = await get_user_from_request(request)
-    return web.json_response({m: community.history(DB_PATH, s["uid"], m) for m in ("demo", "real")})
+    payload = {m: community.history(DB_PATH, s["uid"], m) for m in ("demo", "real")}
+    payload["signal_monthly"] = community.signal_monthly_breakdown(DB_PATH, 2)
+    return web.json_response(payload)
 
 
 async def handle_pairs_refresh(request: web.Request):
@@ -1341,7 +1514,7 @@ async def handle_admin_users(request: web.Request):
 
 async def handle_admin_user_action(request: web.Request):
     await check_admin(request)
-    data = await request.json()
+    data = await _read_json(request)
     try:
         uid = int(data.get("uid"))
     except (TypeError, ValueError):
@@ -1355,6 +1528,9 @@ async def handle_admin_user_action(request: web.Request):
     if action == "delete":
         if sess:
             sess["stopped"] = True
+            task = sess.get("task")
+            if task and not task.done():
+                task.cancel()
             if sess.get("po") is not None:
                 await sess["po"].close()
             USER_SESSIONS.pop(uid, None)
@@ -1389,8 +1565,18 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
+@web.middleware
+async def security_headers_middleware(request: web.Request, handler):
+    resp = await handler(request)
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("Referrer-Policy", "no-referrer")
+    if request.path.startswith("/api/"):
+        resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
 def make_web_app() -> web.Application:
-    app = web.Application(client_max_size=2 * 1024 * 1024)
+    app = web.Application(client_max_size=2 * 1024 * 1024, middlewares=[security_headers_middleware])
     app.router.add_get("/", handle_index)
     app.router.add_get("/splash.jpg", handle_splash)
     app.router.add_post("/api/auth/ssid", handle_auth_ssid)

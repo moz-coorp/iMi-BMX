@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iMi Direction — Administration</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0C;--surface:#121316;--surface-2:#181A1F;--line:rgba(255,255,255,.08);
+  --text:#F5F7F2;--muted:#9AA0A6;--soft:#6E7582;--lime:#C6F432;--lime-soft:rgba(198,244,50,.14);
+  --emerald:#10B981;--emerald-soft:rgba(16,185,129,.14);--red:#EF4444;--red-soft:rgba(239,68,68,.14);--ink:#0B0B0C;
+  --font-sans:'Manrope',system-ui,sans-serif;--font-display:'Fraunces',Georgia,serif;--font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font-sans)}
+[hidden]{display:none!important}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:var(--text)}
+button{cursor:pointer;background:transparent;border:0;border-radius:10px;transition:opacity .15s,background-color .15s}
+input{width:100%;background:var(--surface);border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:8px 8px 0 0;padding:11px 12px}
+input:focus{border-bottom-color:var(--lime);outline:none}
+.shell{max-width:1060px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1060px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:800 18px/1 var(--font-sans);color:var(--text);text-decoration:none}
+.brand em{font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--lime)}
+.btn{padding:10px 16px;font-weight:700;font-size:13px;border-radius:10px}
+.btn-primary{background:var(--lime);color:var(--ink)}
+.btn-ghost{background:var(--surface);color:var(--text)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-danger{background:var(--red-soft);color:#FCA5A5}
+.btn-danger:hover{background:var(--red);color:#fff}
+.btn-ok{background:var(--emerald-soft);color:var(--emerald)}
+.btn-sm{padding:7px 12px;font-size:12px}
+.block{padding:26px 0;border-top:1px solid var(--line)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kicker{font:700 11px/1.2 var(--font-sans);text-transform:uppercase;letter-spacing:.08em;color:var(--soft);display:block;margin-bottom:6px}
+.muted{color:var(--muted);font-size:13px}
+.err{color:#FCA5A5;font-size:13px;min-height:18px;margin:10px 0}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.list-row:last-child{border-bottom:0}
+.modal-bg{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{width:100%;max-width:420px;background:var(--surface);border-radius:16px;padding:24px}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="authScr" style="position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="width:100%;max-width:380px">
+    <div style="text-align:center;margin-bottom:24px">
+      <div class="brand" style="font-size:26px">iMi <em>Direction</em></div>
+      <p class="muted" style="margin:8px 0 0">Espace d'administration strictement réservé au propriétaire.</p>
+    </div>
+    <form id="authForm" style="display:grid;gap:12px">
+      <div>
+        <label class="kicker" for="authEmail">Gmail administrateur</label>
+        <input id="authEmail" type="email" required placeholder="nom@gmail.com" autocomplete="email">
+      </div>
+      <div>
+        <label class="kicker" for="authPass">Mot de passe</label>
+        <input id="authPass" type="password" required minlength="8" autocomplete="current-password">
+      </div>
+      <p id="authErr" class="err" role="alert"></p>
+      <button class="btn btn-primary" type="submit" style="padding:13px">Accéder à la Direction</button>
+    </form>
+  </div>
+</div>
+
+<div id="deniedScr" hidden style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center">
+  <h1 style="margin:0 0 8px">Accès réservé à la Direction</h1>
+  <p class="muted" style="max-width:360px">Ce compte ne dispose pas des droits administrateur. Définis <code class="num">EMAIL_ADMIN_EMAILS</code> sur Railway.</p>
+  <button class="btn btn-primary" id="deniedLogout" style="margin-top:16px">Se déconnecter</button>
+</div>
+
+<div id="appWrap" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <span class="brand">iMi <em>Direction</em></span>
+      <div style="display:flex;gap:8px">
+        <a href="/" class="btn btn-ghost btn-sm" style="text-decoration:none">Espace utilisateur</a>
+        <button class="btn btn-danger btn-sm" id="btnLogout">Se déconnecter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" style="padding-top:26px;padding-bottom:60px">
+    <p id="err" class="err" role="alert"></p>
+    <h1 style="font-size:28px;margin:0 0 6px;letter-spacing:-.02em">Direction & gestion des accès</h1>
+    <p class="muted" style="margin:0 0 18px">Validation, blocage, suppression des membres et politique globale.</p>
+
+    <section class="block">
+      <h2 style="font-size:18px;margin:0 0 12px">Inscriptions en attente de validation</h2>
+      <div id="admPending"></div>
+    </section>
+
+    <section class="block">
+      <h2 style="font-size:18px;margin:0 0 12px">Membres inscrits</h2>
+      <div id="admUsers"></div>
+    </section>
+
+    <section class="block">
+      <h2 style="font-size:18px;margin:0 0 14px">Politique & horaires globaux</h2>
+      <button class="btn" id="admSwitch" style="width:100%;margin-bottom:18px;padding:12px"></button>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div><label class="kicker" for="admOpen">Ouverture (UTC)</label><input id="admOpen" type="time"></div>
+        <div><label class="kicker" for="admClose">Fermeture (UTC)</label><input id="admClose" type="time"></div>
+        <div><label class="kicker" for="admBase">Quota journalier standard</label><input id="admBase" type="number" min="1"></div>
+        <div><label class="kicker" for="admElite">Quota journalier élite</label><input id="admElite" type="number" min="1"></div>
+      </div>
+      <label class="kicker" for="admNotice">Message de politique interne</label>
+      <input id="admNotice" maxlength="300" style="margin-bottom:14px">
+      <button class="btn btn-primary" id="admSave">Enregistrer la politique</button>
+    </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitle" style="margin:0 0 10px">Confirmation</h3>
+    <p id="modalBody" class="muted" style="margin:0 0 18px"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-ghost btn-sm" id="modalCancel">Annuler</button>
+      <button class="btn btn-danger btn-sm" id="modalYes">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const $ = id => document.getElementById(id);
+const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+let authToken = '';
+let S = null;
+let pendingConfirm = null;
+
+function askConfirm(title, body, fn) {
+  $('modalTitle').textContent = title;
+  $('modalBody').textContent = body;
+  pendingConfirm = fn;
+  $('modalBg').hidden = false;
+}
+$('modalCancel').onclick = () => { $('modalBg').hidden = true; pendingConfirm = null; };
+$('modalYes').onclick = () => { const fn = pendingConfirm; $('modalBg').hidden = true; pendingConfirm = null; if (fn) fn(); };
+
+async function api(path, method = 'GET', body) {
+  const headers = { 'X-Init-Data': (tg && tg.initData) || '' };
+  if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+  const opts = { method, headers };
+  if (body !== undefined) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  try {
+    const r = await fetch(path, opts);
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && !(tg && tg.initData)) {
+      authToken = '';
+      $('appWrap').hidden = true;
+      $('deniedScr').hidden = true;
+      $('authScr').hidden = false;
+      return null;
+    }
+    if (!r.ok) { $('err').textContent = j.error || ('Erreur ' + r.status); return null; }
+    $('err').textContent = '';
+    return j;
+  } catch (_) { $('err').textContent = 'Serveur indisponible.'; return null; }
+}
+
+async function boot() {
+  if (!(tg && tg.initData) && !authToken) {
+    $('authScr').hidden = false;
+    $('appWrap').hidden = true;
+    return;
+  }
+  const st = await api('/api/state');
+  if (!st) return;
+  S = st;
+  $('authScr').hidden = true;
+  if (!S.is_admin) {
+    $('appWrap').hidden = true;
+    $('deniedScr').hidden = false;
+    return;
+  }
+  $('deniedScr').hidden = true;
+  $('appWrap').hidden = false;
+  await loadAdmin();
+}
+
+async function loadAdmin() {
+  const st = S.settings || {};
+  $('admSwitch').textContent = st.trading_enabled ? 'Exécution ouverte — Cliquer pour suspendre' : 'Exécution suspendue — Cliquer pour rouvrir';
+  $('admSwitch').className = 'btn ' + (st.trading_enabled ? 'btn-danger' : 'btn-primary');
+  $('admOpen').value = st.open || '00:00';
+  $('admClose').value = st.close || '00:00';
+  $('admBase').value = st.base_daily || 5;
+  $('admElite').value = st.elite_daily || 20;
+  $('admNotice').value = st.notice || '';
+
+  const j = await api('/api/admin/users');
+  if (!j) return;
+  const pend = j.users.filter(u => !u.approved && !u.admin && !u.blocked);
+  $('admPending').innerHTML = pend.length ? pend.map(u =>
+    '<div class="list-row"><div><b>' + esc(u.name || u.uid) + '</b><div class="muted num">ID ' + u.uid + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    '<button class="btn btn-primary btn-sm" data-app="' + u.uid + '">Valider</button>' +
+    '<button class="btn btn-ghost btn-sm" data-blk="' + u.uid + '" data-v="true">Bloquer</button>' +
+    '<button class="btn btn-danger btn-sm" data-del="' + u.uid + '">Supprimer</button>' +
+    '</div></div>'
+  ).join('') : '<p class="muted" style="margin:0">Aucune demande en attente.</p>';
+
+  $('admUsers').innerHTML = j.users.map(u =>
+    '<div class="list-row"><div><b>' + esc(u.name || u.uid) + '</b><div class="muted num">ID ' + u.uid + ' · ' + esc(u.group) + (u.blocked ? ' · Bloqué' : u.running ? ' · En séance' : '') + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    (!u.approved && !u.admin ? '<button class="btn btn-primary btn-sm" data-app="' + u.uid + '">Valider accès</button>' : '') +
+    '<button class="btn btn-sm ' + (u.affiliate_verified ? 'btn-ok' : 'btn-ghost') + '" data-aff="' + u.uid + '" data-v="' + (!u.affiliate_verified) + '">' + (u.affiliate_verified ? 'Affilié validé' : 'Valider affilié') + '</button>' +
+    (!u.admin ? '<button class="btn btn-sm btn-ghost" data-blk="' + u.uid + '" data-v="' + (!u.blocked) + '">' + (u.blocked ? 'Débloquer' : 'Bloquer') + '</button>' : '') +
+    (!u.admin ? '<button class="btn btn-sm btn-danger" data-del="' + u.uid + '">Supprimer</button>' : '') +
+    '</div></div>'
+  ).join('');
+
+  document.querySelectorAll('[data-app]').forEach(b => b.onclick = async () => { await api('/api/admin/user', 'POST', { uid: +b.dataset.app, action: 'approve' }); await loadAdmin(); });
+  document.querySelectorAll('[data-aff]').forEach(b => b.onclick = async () => { await api('/api/admin/user', 'POST', { uid: +b.dataset.aff, action: 'affiliate', value: b.dataset.v === 'true' }); await loadAdmin(); });
+  document.querySelectorAll('[data-blk]').forEach(b => b.onclick = async () => { await api('/api/admin/user', 'POST', { uid: +b.dataset.blk, action: 'block', value: b.dataset.v === 'true' }); await loadAdmin(); });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => askConfirm('Supprimer ce membre ?', 'Cette action retirera définitivement cet inscrit et son historique.', async () => { await api('/api/admin/user', 'POST', { uid: +b.dataset.del, action: 'delete' }); await loadAdmin(); }));
+}
+
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  $('authErr').textContent = '';
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: $('authEmail').value.trim().toLowerCase(), password: $('authPass').value })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.token) { $('authErr').textContent = j.error || 'Connexion impossible.'; return; }
+    authToken = j.token;
+    $('authPass').value = '';
+    await boot();
+  } catch (_) { $('authErr').textContent = 'Serveur momentanément indisponible.'; }
+};
+
+async function doLogout() {
+  if (authToken) await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + authToken } }).catch(() => {});
+  authToken = '';
+  S = null;
+  $('appWrap').hidden = true;
+  $('deniedScr').hidden = true;
+  $('authScr').hidden = false;
+}
+$('btnLogout').onclick = doLogout;
+$('deniedLogout').onclick = doLogout;
+
+$('admSwitch').onclick = () => askConfirm(
+  'Statut global',
+  S.settings.trading_enabled ? 'Suspendre l\'exécution pour tous les membres ?' : 'Rouvrir l\'exécution pour tous les membres ?',
+  async () => { await api('/api/admin/settings', 'POST', { trading_enabled: !S.settings.trading_enabled }); const st = await api('/api/state'); if (st) S = st; await loadAdmin(); }
+);
+$('admSave').onclick = async () => {
+  const toMin = t => { const p = (t || '00:00').split(':').map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+  await api('/api/admin/settings', 'POST', {
+    open_min: toMin($('admOpen').value),
+    close_min: toMin($('admClose').value),
+    base_daily: +($('admBase').value || 5),
+    elite_daily: +($('admElite').value || 20),
+    notice: $('admNotice').value
+  });
+  const st = await api('/api/state');
+  if (st) S = st;
+  await loadAdmin();
+};
+
+boot();
+</script>
+</body>
+</html>
